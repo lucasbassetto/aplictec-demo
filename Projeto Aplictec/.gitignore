@@ -1,0 +1,12 @@
+# Mac OS
+__MACOSX/
+.DS_Store
+
+# Site original (não faz parte do deploy)
+aplictecagro.com.br/
+ds1.html
+
+# Env e dependências
+.env
+.env.local
+node_modules/

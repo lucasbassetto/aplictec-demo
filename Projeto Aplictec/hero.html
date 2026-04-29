@@ -1,0 +1,2582 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aplictec — Soluções em Agronomia</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        forest: { 50:'#F0F7F2', 100:'#D4EADB', 200:'#A8D5B6', 300:'#6DB88A', 400:'#3D9B63', 500:'#2D7A4E', 600:'#1B4332', 700:'#143526', 800:'#0D2619', 900:'#07170E' },
+        earth:  { 50:'#FAF5F0', 100:'#F0E5D8', 200:'#DDCAB3', 300:'#C5A882', 400:'#A8845A', 500:'#8B6844', 600:'#5C4033', 700:'#3E2A22', 800:'#271A15', 900:'#160F0C' },
+        harvest:{ 50:'#FFFCF0', 100:'#FFF6D4', 200:'#FFECA8', 300:'#FFDF72', 400:'#F2C94C', 500:'#E0B534', 600:'#C49A1C', 700:'#9A7816', 800:'#6B5310', 900:'#3D300A' },
+        sage:   { 50:'#F8FAF6', 100:'#F0F4EC', 200:'#E2EAD8', 300:'#CDD9BE', 400:'#B3C49F', 500:'#96AC7E', 600:'#7A9260', 700:'#5F7349', 800:'#445434', 900:'#2A361F' },
+        cream:  '#FAF8F0',
+        mist:   '#E8F0E4',
+      },
+      fontFamily: {
+        display: ['"Plus Jakarta Sans"', 'sans-serif'],
+        body:    ['"Inter"', 'sans-serif'],
+        mono:    ['"Space Mono"', 'monospace'],
+      },
+    }
+  }
+}
+</script>
+
+<style>
+/* ─── BASE ─────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: #07170E;
+  color: #fff;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── NAVBAR GLASS ──────────────────────────── */
+.nav-glass {
+  background: rgba(7, 23, 14, 0.45);
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.nav-glass::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* ─── HERO SECTION ──────────────────────────── */
+#hero-outer {
+  position: relative;
+  /* Tall enough to scroll through the full video */
+  height: 320vh;
+}
+
+#hero-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* ─── VIDEO ─────────────────────────────────── */
+#hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* start slightly zoomed for slight parallax depth */
+  transform: scale(1.06);
+  transition: transform 0.05s linear;
+  will-change: transform;
+}
+
+/* ─── OVERLAYS ──────────────────────────────── */
+.overlay-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(7, 23, 14, 0.68) 0%,
+    rgba(13, 38, 25, 0.52) 40%,
+    rgba(7, 23, 14, 0.74) 100%
+  );
+}
+
+.overlay-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 80% at 50% 50%, transparent 30%, rgba(7,23,14,0.55) 100%);
+}
+
+.overlay-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(7,23,14,0.88) 0%, transparent 100%);
+}
+
+.overlay-top-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20%;
+  background: linear-gradient(to bottom, rgba(7,23,14,0.60) 0%, transparent 100%);
+}
+
+/* Subtle colour tint layer */
+.overlay-tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 50% at 75% 25%, rgba(45,122,78,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 60% at 25% 75%, rgba(27,67,50,0.10) 0%, transparent 55%);
+}
+
+/* ─── NOISE TEXTURE ─────────────────────────── */
+.overlay-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+}
+
+/* ─── CONTENT LAYER ─────────────────────────── */
+#hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 clamp(1.5rem, 4vw, 3.5rem) clamp(2.5rem, 5vh, 4rem);
+  z-index: 20;
+}
+
+/* ─── SCROLL PROGRESS BAR ───────────────────── */
+#scroll-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, #3D9B63, #F2C94C);
+  z-index: 50;
+  transition: none;
+  box-shadow: 0 0 12px rgba(61,155,99,0.6);
+}
+
+/* ─── DESCRIPTION PANEL (top-right) ─────────── */
+#hero-description {
+  position: absolute;
+  top: clamp(7.5rem, 14vh, 10rem);
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  max-width: 380px;
+  text-align: left;
+  z-index: 20;
+}
+
+/* ─── TAGLINE ────────────────────────────────── */
+#hero-tagline {
+  margin-top: 2rem;
+}
+
+/* ─── SCROLL INDICATOR ──────────────────────── */
+#scroll-hint {
+  position: absolute;
+  bottom: clamp(2.5rem, 5vh, 4rem);
+  right: clamp(1.5rem, 4vw, 3.5rem);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── HEADLINE ANIMATIONS ───────────────────── */
+
+/* Stage 1: blur-fade-in (on load) */
+@keyframes blur-in {
+  0%   { opacity: 0; filter: blur(28px); transform: translateY(16px); }
+  100% { opacity: 1; filter: blur(0);    transform: translateY(0); }
+}
+
+/* Eyebrow pill */
+@keyframes pill-in {
+  0%   { opacity: 0; filter: blur(12px); transform: translateY(-10px) scale(0.96); }
+  100% { opacity: 1; filter: blur(0);    transform: translateY(0)     scale(1);    }
+}
+
+/* Logo word: clip reveal + blur */
+@keyframes word-reveal {
+  0%   { opacity: 0; filter: blur(40px); clip-path: inset(0 100% 0 0); }
+  60%  { filter: blur(4px); }
+  100% { opacity: 1; filter: blur(0);    clip-path: inset(0 0% 0 0);   }
+}
+
+/* Tagline */
+@keyframes tagline-in {
+  0%   { opacity: 0; filter: blur(8px); transform: translateX(-12px); }
+  100% { opacity: 1; filter: blur(0);   transform: translateX(0);     }
+}
+
+/* Scroll hint bob */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(5px); }
+}
+
+/* Pulse ring */
+@keyframes ring-pulse {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  100% { transform: scale(2.2); opacity: 0;    }
+}
+
+/* Line grow */
+@keyframes line-grow {
+  0%   { scaleX: 0; }
+  100% { scaleX: 1; }
+}
+
+/* Badge dot pulse */
+@keyframes dot-pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* Char stagger for "APLICTEC" */
+.char-anim {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(30px);
+  transform: translateY(20px) scale(0.95);
+  animation: char-appear 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes char-appear {
+  0%   { opacity: 0; filter: blur(30px); transform: translateY(20px) scale(0.95); }
+  60%  { filter: blur(4px); }
+  100% { opacity: 1; filter: blur(0);    transform: translateY(0)     scale(1);   }
+}
+
+.is-init .eyebrow-badge {
+  animation: pill-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
+  opacity: 0;
+}
+.is-init .hero-description-text {
+  animation: blur-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.35s forwards;
+  opacity: 0;
+}
+.is-init .hero-subtitle {
+  animation: blur-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+  opacity: 0;
+}
+.is-init .hero-cta {
+  animation: blur-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.75s forwards;
+  opacity: 0;
+}
+.is-init .tagline-text {
+  animation: tagline-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards;
+  opacity: 0;
+}
+.is-init .scroll-hint-inner {
+  animation: blur-in 1s cubic-bezier(0.16, 1, 0.3, 1) 1.2s forwards;
+  opacity: 0;
+}
+
+/* Separator line */
+.sep-line {
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: rgba(255,255,255,0.35);
+  vertical-align: middle;
+  margin: 0 0.5rem;
+}
+
+/* ─── GLASS COMPONENTS ──────────────────────── */
+.glass-chip {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.10);
+}
+
+.glass-card {
+  background: rgba(255,255,255,0.06);
+  backdrop-filter: blur(32px) saturate(1.4);
+  -webkit-backdrop-filter: blur(32px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,0.11);
+  box-shadow: 0 8px 40px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+
+/* ─── BUTTON ────────────────────────────────── */
+.btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 52px;
+  padding: 0 2rem;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #fff;
+  background: linear-gradient(135deg, #2D7A4E 0%, #1B4332 100%);
+  border: 1px solid rgba(61,155,99,0.50);
+  box-shadow: 0 10px 32px rgba(27,67,50,0.40), 0 0 0 1px rgba(255,255,255,0.04) inset, inset 0 1px 0 rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: box-shadow 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+  overflow: hidden;
+  text-decoration: none;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 50%);
+  opacity: 0.9;
+}
+.btn-primary:hover {
+  box-shadow: 0 16px 48px rgba(27,67,50,0.55), 0 0 0 1px rgba(255,255,255,0.06) inset, inset 0 1px 0 rgba(255,255,255,0.14);
+  transform: translateY(-2px) scale(1.01);
+  border-color: rgba(61,155,99,0.70);
+}
+.btn-primary:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.btn-ghost {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 52px;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.16);
+  backdrop-filter: blur(16px);
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+  text-decoration: none;
+}
+.btn-ghost:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.28);
+  transform: translateY(-1px);
+}
+
+/* ─── STAT CHIPS ────────────────────────────── */
+.stat-divider {
+  width: 1px;
+  background: rgba(255,255,255,0.12);
+  align-self: stretch;
+  margin: 0 1.5rem;
+}
+
+/* ─── SECTION AFTER HERO ────────────────────── */
+#next-section {
+  background: #07170E;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── CURSOR FOLLOWER ───────────────────────── */
+#cursor-glow {
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(61,155,99,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.4s ease;
+}
+
+/* ─── MOBILE ────────────────────────────────── */
+@media (max-width: 768px) {
+  #hero-description {
+    display: none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ══════════════════════════════════════════════════
+     CURSOR GLOW (decorative ambient light)
+══════════════════════════════════════════════════ -->
+<div id="cursor-glow"></div>
+
+<!-- ══════════════════════════════════════════════════
+     NAVBAR — glassmorphic pill
+══════════════════════════════════════════════════ -->
+<header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-5">
+  <div class="mx-auto max-w-7xl">
+    <div class="relative flex items-center justify-between h-14 sm:h-16 rounded-full nav-glass px-3 sm:px-4 pr-3">
+
+      <!-- Inset gradient highlight -->
+      <div class="pointer-events-none absolute inset-0 rounded-full overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_80%_at_20%_50%,rgba(45,122,78,0.07),transparent_55%)]"></div>
+        <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/15 to-transparent"></div>
+      </div>
+
+      <!-- Brand -->
+      <div class="relative z-10 flex items-center gap-3 pl-1">
+        <div class="flex items-center justify-center w-9 h-9 rounded-full border border-white/15 bg-white/08 backdrop-blur-sm shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]">
+          <iconify-icon icon="solar:leaf-bold" class="text-forest-400" width="17"></iconify-icon>
+        </div>
+        <span class="text-[15px] font-semibold tracking-tight text-white font-display">Aplictec</span>
+        <span class="hidden sm:inline-block font-mono text-[9px] tracking-[0.28em] uppercase text-white/35 ml-1 mt-0.5">Agro</span>
+      </div>
+
+      <!-- Nav -->
+      <nav class="relative z-10 hidden md:flex items-center gap-0.5">
+        <a href="#" class="px-3.5 py-2 rounded-full text-[13px] font-medium text-white/65 hover:text-white hover:bg-white/08 transition-all duration-200">Sobre</a>
+        <a href="#" class="px-3.5 py-2 rounded-full text-[13px] font-medium text-white/65 hover:text-white hover:bg-white/08 transition-all duration-200">Soluções</a>
+        <a href="#" class="px-3.5 py-2 rounded-full text-[13px] font-medium text-white/65 hover:text-white hover:bg-white/08 transition-all duration-200">Benefícios</a>
+        <a href="#" class="px-3.5 py-2 rounded-full text-[13px] font-medium text-white/65 hover:text-white hover:bg-white/08 transition-all duration-200">Contato</a>
+      </nav>
+
+      <!-- CTA -->
+      <div class="relative z-10 flex items-center gap-2 pr-1">
+        <a href="#" class="hidden md:inline-flex items-center gap-2 h-9 px-5 rounded-full border border-white/16 bg-white/08 text-[13px] font-medium text-white/80 hover:bg-white/14 hover:text-white hover:border-white/25 transition-all duration-200 backdrop-blur-sm">
+          Consultoria
+          <iconify-icon icon="solar:arrow-right-linear" width="13" class="opacity-70"></iconify-icon>
+        </a>
+        <!-- Mobile burger -->
+        <button class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-white/15 bg-white/08 text-white/70 hover:bg-white/14 transition">
+          <iconify-icon icon="solar:hamburger-menu-linear" width="18"></iconify-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+<!-- ══════════════════════════════════════════════════
+     HERO OUTER — scroll container (320vh)
+══════════════════════════════════════════════════ -->
+<div id="hero-outer">
+
+  <!-- STICKY VIEWPORT -->
+  <div id="hero-sticky">
+
+    <!-- VIDEO -->
+    <video
+      id="hero-video"
+      src="video.mp4"
+      muted
+      playsinline
+      preload="auto"
+      webkit-playsinline
+    ></video>
+
+    <!-- OVERLAYS (stacked) -->
+    <div class="overlay-base"></div>
+    <div class="overlay-vignette"></div>
+    <div class="overlay-tint"></div>
+    <div class="overlay-top-fade"></div>
+    <div class="overlay-bottom-fade"></div>
+    <div class="overlay-noise"></div>
+
+    <!-- SCROLL PROGRESS BAR -->
+    <div id="scroll-progress"></div>
+
+    <!-- ── DESCRIPTION PANEL (top-right) ── -->
+    <div id="hero-description">
+      <div class="hero-description-text">
+        <p class="text-[1.15rem] sm:text-[1.28rem] leading-[1.85] text-white/65 font-body font-light max-w-[400px]">
+          Somos apaixonados pela agricultura de precisão e comprometidos em oferecer soluções inovadoras que nutrem tanto as lavouras quanto o futuro do agronegócio brasileiro.
+        </p>
+      </div>
+    </div>
+
+    <!-- ── MAIN CONTENT (bottom-left) ── -->
+    <div id="hero-content">
+      <div class="max-w-7xl mx-auto w-full">
+
+        <!-- Eyebrow badge -->
+        <div class="eyebrow-badge glass-chip inline-flex items-center gap-2.5 rounded-full px-4 py-2 mb-6 sm:mb-8">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full rounded-full bg-forest-400 opacity-60" style="animation: ring-pulse 2s ease-out infinite;"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-forest-400" style="animation: dot-pulse 2s ease-in-out infinite;"></span>
+          </span>
+          <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.24em] text-white/65">
+            Soluções em Agronomia
+          </span>
+        </div>
+
+        <!-- Company name — per-character animation -->
+        <div class="mb-5 sm:mb-7 overflow-hidden" aria-label="Aplictec">
+          <h1 id="hero-title" class="font-display font-light leading-[0.92] tracking-[-0.055em] text-white"
+              style="font-size: clamp(4.5rem, 14vw, 14rem);">
+            <!-- Characters injected by JS for stagger -->
+          </h1>
+        </div>
+
+        <!-- Subtitle row -->
+        <div class="hero-subtitle flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5 mb-8 sm:mb-10">
+          <p class="font-body text-[0.92rem] sm:text-[1rem] leading-[1.7] text-white/60 font-light max-w-[36rem]">
+            Tecnologia de ponta para o campo — adubação foliar, bioestimulantes e defensivos para maximizar a produtividade da sua lavoura.
+          </p>
+          <!-- Stats inline -->
+          <div class="hidden lg:flex items-center gap-0 shrink-0">
+            <div class="stat-divider"></div>
+            <div class="flex items-center gap-4">
+              <div class="text-center">
+                <div class="font-display text-[1.6rem] font-light tracking-[-0.04em] text-white leading-none">15+</div>
+                <div class="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35 mt-1">anos</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="text-center">
+                <div class="font-display text-[1.6rem] font-light tracking-[-0.04em] text-white leading-none">8k</div>
+                <div class="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35 mt-1">clientes</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div class="text-center">
+                <div class="font-display text-[1.6rem] font-light tracking-[-0.04em] text-white leading-none">200+</div>
+                <div class="font-mono text-[9px] uppercase tracking-[0.18em] text-white/35 mt-1">produtos</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CTA buttons -->
+        <div class="hero-cta flex flex-col sm:flex-row items-start sm:items-center gap-3 sm:gap-4">
+          <a href="#" class="btn-primary">
+            <span class="relative z-10 flex items-center gap-2">
+              Fale com um especialista
+              <iconify-icon icon="solar:arrow-right-linear" width="15"></iconify-icon>
+            </span>
+          </a>
+          <a href="#" class="btn-ghost">
+            <span class="flex items-center gap-2">
+              Ver soluções
+              <iconify-icon icon="solar:play-circle-linear" width="15" class="opacity-70"></iconify-icon>
+            </span>
+          </a>
+        </div>
+
+        <!-- Tagline -->
+        <div id="hero-tagline">
+          <div class="tagline-text font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-white/32">
+            // Raízes em Inovação.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── SCROLL INDICATOR (bottom-right) ── -->
+    <div id="scroll-hint">
+      <div class="scroll-hint-inner flex flex-col items-center gap-2">
+        <span class="font-mono text-[9px] uppercase tracking-[0.26em] text-white/28" style="writing-mode: vertical-rl;">scroll</span>
+        <div class="relative w-5 h-8 rounded-full border border-white/20 flex items-start justify-center pt-1.5">
+          <div id="scroll-dot" class="w-1.5 h-1.5 rounded-full bg-white/50" style="animation: bob 2s ease-in-out infinite;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── VIDEO PROGRESS LABEL ── -->
+    <div id="video-progress-label"
+         class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 pointer-events-none"
+         style="opacity:0; transition: opacity 0.5s ease;">
+      <!-- Appears briefly when scrubbing fast -->
+    </div>
+
+  </div><!-- /hero-sticky -->
+</div><!-- /hero-outer -->
+
+
+<!-- ══════════════════════════════════════════════════
+     SEÇÃO 2 — SELEÇÃO POR CULTURA
+══════════════════════════════════════════════════ -->
+<section id="cultura" class="relative overflow-hidden">
+
+  <!-- Transição hero escuro → seção clara -->
+  <div class="absolute top-0 left-0 right-0 h-32 bg-gradient-to-b from-[#07170E] to-transparent z-10 pointer-events-none"></div>
+
+  <!-- Fundo orgânico -->
+  <div class="absolute inset-0 bg-gradient-to-b from-[#EEF5EA] via-[#F5F8F2] to-[#FAF8F0]"></div>
+  <!-- Grid sutil -->
+  <div class="absolute inset-0 pointer-events-none opacity-[0.035]">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="cult-grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M 52 0 L 0 0 0 52" fill="none" stroke="#1B4332" stroke-width="0.5"/></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#cult-grid)"/>
+    </svg>
+  </div>
+  <!-- Blobs decorativos -->
+  <div class="absolute top-[10%] right-[-8%] w-[500px] h-[500px] rounded-full bg-forest-200/20 blur-[130px] pointer-events-none"></div>
+  <div class="absolute bottom-[5%] left-[-6%] w-[420px] h-[420px] rounded-full bg-harvest-200/18 blur-[110px] pointer-events-none"></div>
+  <div class="absolute top-[50%] left-[40%] w-[300px] h-[300px] rounded-full bg-sage-200/15 blur-[100px] pointer-events-none"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 lg:px-12 pt-36 pb-28 lg:pt-44 lg:pb-36">
+
+    <!-- ── HEADER ── -->
+    <div class="max-w-3xl mx-auto text-center mb-16 cult-anim" data-delay="0">
+
+      <!-- Eyebrow -->
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-forest-200/80 bg-white/70 backdrop-blur-xl px-4 py-2 shadow-[0_4px_20px_rgba(27,67,50,0.08)] mb-7">
+        <span class="w-1.5 h-1.5 rounded-full bg-forest-500"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-forest-700">02 / Sua Lavoura</span>
+      </div>
+
+      <h2 class="font-display text-[2.6rem] sm:text-[3.4rem] lg:text-[4.2rem] leading-[1.0] tracking-[-0.045em] text-slate-950 font-light mb-5">
+        Qual é a sua<br>
+        <span class="text-forest-600 font-medium italic">cultura?</span>
+      </h2>
+      <p class="text-[1.05rem] sm:text-[1.15rem] text-slate-600 font-body font-light leading-[1.7] max-w-[440px] mx-auto">
+        Encontre os produtos certos para a sua lavoura.
+      </p>
+    </div>
+
+    <!-- ── GRID DE CULTURAS ── -->
+    <div id="culture-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 mb-10 max-w-4xl mx-auto">
+
+      <!-- SOJA -->
+      <button class="culture-card cult-anim" data-culture="soja" data-delay="50">
+        <div class="culture-card-inner">
+          <div class="culture-icon-wrap">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="culture-svg">
+              <ellipse cx="24" cy="30" rx="10" ry="13" fill="currentColor" opacity=".18"/>
+              <path d="M24 6C19 6 14 11 14 18c0 5.5 3.2 10.2 8 12.5V42h4V30.5c4.8-2.3 8-7 8-12.5C34 11 29 6 24 6z" fill="currentColor" opacity=".85"/>
+              <circle cx="18" cy="16" r="3.5" fill="currentColor" opacity=".5"/>
+              <circle cx="30" cy="16" r="3.5" fill="currentColor" opacity=".5"/>
+              <ellipse cx="24" cy="10" rx="3" ry="4" fill="currentColor" opacity=".4"/>
+            </svg>
+          </div>
+          <span class="culture-name">Soja</span>
+          <span class="culture-check">
+            <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+          </span>
+        </div>
+      </button>
+
+      <!-- MILHO -->
+      <button class="culture-card cult-anim" data-culture="milho" data-delay="100">
+        <div class="culture-card-inner">
+          <div class="culture-icon-wrap">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="culture-svg">
+              <path d="M24 4 L28 12 L32 8 C32 8 30 22 24 28 C18 22 16 8 16 8 L20 12 Z" fill="currentColor" opacity=".5"/>
+              <rect x="18" y="26" width="12" height="16" rx="6" fill="currentColor" opacity=".85"/>
+              <circle cx="21" cy="30" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="24" cy="30" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="27" cy="30" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="21" cy="34" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="24" cy="34" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="27" cy="34" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="21" cy="38" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="24" cy="38" r="1.4" fill="white" opacity=".6"/>
+              <circle cx="27" cy="38" r="1.4" fill="white" opacity=".6"/>
+            </svg>
+          </div>
+          <span class="culture-name">Milho</span>
+          <span class="culture-check">
+            <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+          </span>
+        </div>
+      </button>
+
+      <!-- ALGODÃO -->
+      <button class="culture-card cult-anim" data-culture="algodao" data-delay="150">
+        <div class="culture-card-inner">
+          <div class="culture-icon-wrap">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="culture-svg">
+              <circle cx="24" cy="20" r="9" fill="currentColor" opacity=".85"/>
+              <circle cx="15" cy="28" r="6.5" fill="currentColor" opacity=".7"/>
+              <circle cx="33" cy="28" r="6.5" fill="currentColor" opacity=".7"/>
+              <circle cx="24" cy="34" r="6" fill="currentColor" opacity=".65"/>
+              <path d="M24 29 L24 44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".5"/>
+              <path d="M20 36 L16 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+              <path d="M28 36 L32 40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".35"/>
+            </svg>
+          </div>
+          <span class="culture-name">Algodão</span>
+          <span class="culture-check">
+            <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+          </span>
+        </div>
+      </button>
+
+      <!-- CANA-DE-AÇÚCAR -->
+      <button class="culture-card cult-anim" data-culture="cana" data-delay="200">
+        <div class="culture-card-inner">
+          <div class="culture-icon-wrap">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="culture-svg">
+              <path d="M22 42 L22 14 Q22 8 26 6 Q26 12 28 14 L28 42" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85"/>
+              <path d="M28 16 Q34 13 36 8 Q32 10 28 10" fill="currentColor" opacity=".55"/>
+              <path d="M22 22 Q16 19 14 14 Q18 16 22 16" fill="currentColor" opacity=".5"/>
+              <path d="M28 26 Q34 23 36 18 Q32 20 28 20" fill="currentColor" opacity=".45"/>
+              <path d="M22 32 Q16 29 14 24 Q18 26 22 26" fill="currentColor" opacity=".4"/>
+              <rect x="18" y="40" width="12" height="4" rx="2" fill="currentColor" opacity=".3"/>
+            </svg>
+          </div>
+          <span class="culture-name">Cana</span>
+          <span class="culture-check">
+            <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+          </span>
+        </div>
+      </button>
+
+      <!-- PASTAGEM / PECUÁRIA -->
+      <button class="culture-card cult-anim" data-culture="pastagem" data-delay="250">
+        <div class="culture-card-inner">
+          <div class="culture-icon-wrap">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="culture-svg">
+              <ellipse cx="24" cy="30" rx="14" ry="9" fill="currentColor" opacity=".2"/>
+              <path d="M10 32 Q10 24 16 22 Q18 18 24 18 Q30 18 32 22 Q38 24 38 32" fill="currentColor" opacity=".8"/>
+              <circle cx="20" cy="20" r="2.5" fill="currentColor" opacity=".6"/>
+              <circle cx="28" cy="20" r="2.5" fill="currentColor" opacity=".6"/>
+              <!-- legs -->
+              <path d="M16 32 L15 42 M20 32 L20 42 M28 32 L28 42 M32 32 L33 42" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+              <!-- head -->
+              <ellipse cx="24" cy="17" rx="5" ry="4.5" fill="currentColor" opacity=".85"/>
+              <!-- ears -->
+              <path d="M19.5 14 L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+              <path d="M28.5 14 L31 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+            </svg>
+          </div>
+          <span class="culture-name">Pastagem</span>
+          <span class="culture-check">
+            <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+          </span>
+        </div>
+      </button>
+
+      <!-- FEIJÃO -->
+      <button class="culture-card cult-anim" data-culture="feijao" data-delay="300">
+        <div class="culture-card-inner">
+          <div class="culture-icon-wrap">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="culture-svg">
+              <path d="M14 28 Q8 22 10 14 Q16 8 24 10 Q34 8 38 16 Q40 26 32 32 Q26 36 20 34 Q14 38 12 44" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".5"/>
+              <ellipse cx="24" cy="21" rx="11" ry="8" fill="currentColor" opacity=".85" transform="rotate(-15 24 21)"/>
+              <ellipse cx="22" cy="21" rx="6" ry="4" fill="white" opacity=".18" transform="rotate(-15 22 21)"/>
+            </svg>
+          </div>
+          <span class="culture-name">Feijão</span>
+          <span class="culture-check">
+            <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+          </span>
+        </div>
+      </button>
+
+      <!-- OUTRA CULTURA -->
+      <button class="culture-card culture-card--other cult-anim sm:col-span-1 lg:col-span-2" data-culture="outra" data-delay="350">
+        <div class="culture-card-inner culture-card-inner--other">
+          <div class="culture-icon-wrap culture-icon-wrap--other">
+            <iconify-icon icon="solar:add-circle-bold-duotone" width="40" class="culture-other-icon"></iconify-icon>
+          </div>
+          <span class="culture-name">Outra cultura</span>
+          <span class="culture-check">
+            <iconify-icon icon="solar:check-circle-bold" width="16"></iconify-icon>
+          </span>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- ── TEXTO DE SUPORTE ── -->
+    <p class="text-center font-body text-[0.92rem] text-slate-500 font-light cult-anim" data-delay="400">
+      Temos produtos desenvolvidos para cada fase da sua lavoura&nbsp;— do plantio à colheita.
+    </p>
+
+    <!-- ── FILTER BAR ── -->
+    <div id="filter-bar" class="mt-10 cult-anim" data-delay="0" style="display:none;">
+      <div class="relative rounded-2xl border border-forest-200/60 bg-white/80 backdrop-blur-xl px-5 py-4 shadow-[0_8px_32px_rgba(27,67,50,0.10)] overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-forest-50/50 to-transparent pointer-events-none"></div>
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-forest-300/50 to-transparent"></div>
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="absolute inline-flex h-full w-full rounded-full bg-forest-500 opacity-60 animate-ping"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-forest-600"></span>
+            </span>
+            <span class="font-body text-sm text-slate-600">Mostrando resultados para:</span>
+            <span id="filter-label" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-forest-600 text-white font-display text-[13px] font-semibold shadow-[0_4px_12px_rgba(27,67,50,0.25)]"></span>
+          </div>
+          <div class="flex items-center gap-4">
+            <span id="filter-count" class="font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500"></span>
+            <button id="clear-filter" class="inline-flex items-center gap-1.5 text-[12px] font-medium text-slate-500 hover:text-forest-700 transition-colors border border-slate-200 hover:border-forest-300 rounded-full px-3 py-1.5">
+              <iconify-icon icon="solar:close-circle-linear" width="13"></iconify-icon>
+              Limpar filtro
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── DIVISOR ── -->
+    <div id="results-divider" class="mt-16 mb-14" style="display:none;">
+      <div class="flex items-center gap-4">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent to-forest-200/60"></div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.28em] text-slate-400">Resultados filtrados</span>
+        <div class="h-px flex-1 bg-gradient-to-l from-transparent to-forest-200/60"></div>
+      </div>
+    </div>
+
+    <!-- ── CONTEÚDO FILTRADO ── -->
+    <div id="filtered-content" style="display:none;">
+
+      <!-- STATS STRIP -->
+      <div id="stats-strip" class="grid grid-cols-3 gap-4 sm:gap-6 mb-14 max-w-2xl mx-auto">
+        <!-- preenchido pelo JS -->
+      </div>
+
+      <!-- PRODUTOS -->
+      <div class="mb-14">
+        <div class="flex items-center justify-between mb-8">
+          <h3 class="font-display text-[1.5rem] sm:text-[1.8rem] font-light tracking-[-0.03em] text-slate-900">
+            Produtos para <span id="products-title" class="text-forest-600 font-medium"></span>
+          </h3>
+          <a href="#" class="hidden sm:inline-flex items-center gap-1.5 text-[13px] font-medium text-forest-700 hover:text-forest-900 transition-colors">
+            Ver todos
+            <iconify-icon icon="solar:arrow-right-linear" width="14"></iconify-icon>
+          </a>
+        </div>
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          <!-- preenchido pelo JS -->
+        </div>
+      </div>
+
+      <!-- DEPOIMENTOS -->
+      <div>
+        <div class="flex items-center justify-between mb-8">
+          <h3 class="font-display text-[1.5rem] sm:text-[1.8rem] font-light tracking-[-0.03em] text-slate-900">
+            Produtores que <span class="text-forest-600 font-medium">confiam</span>
+          </h3>
+        </div>
+        <div id="testimonials-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          <!-- preenchido pelo JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── ESTADO VAZIO (sem seleção) ── -->
+    <div id="empty-state" class="mt-14 text-center py-16 rounded-3xl border border-dashed border-forest-200/60 bg-white/40 backdrop-blur-sm">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl border border-forest-100 bg-forest-50/80 mb-5">
+        <iconify-icon icon="solar:leaf-linear" class="text-forest-400" width="26"></iconify-icon>
+      </div>
+      <p class="font-display text-[1.15rem] text-slate-600 font-light mb-2">Selecione sua cultura acima</p>
+      <p class="font-body text-[0.9rem] text-slate-400">Os produtos e depoimentos relevantes aparecerão aqui.</p>
+    </div>
+
+  </div><!-- /max-w-7xl -->
+</section>
+
+
+<style>
+/* ─── SECTION 2: CULTURE CARDS ─────────────────────────────── */
+
+/* Card base */
+.culture-card {
+  position: relative;
+  background: white;
+  border: 1.5px solid rgba(168, 213, 182, 0.45);
+  border-radius: 20px;
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.25s ease,
+              background 0.25s ease;
+  box-shadow: 0 2px 12px rgba(27, 67, 50, 0.06), 0 1px 3px rgba(0,0,0,0.04);
+  overflow: hidden;
+  text-align: left;
+}
+
+.culture-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, transparent 50%);
+  pointer-events: none;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+.culture-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 16px 40px rgba(27, 67, 50, 0.13), 0 4px 12px rgba(0,0,0,0.06);
+  border-color: rgba(61, 155, 99, 0.55);
+}
+
+/* Selected state */
+.culture-card.is-selected {
+  background: linear-gradient(145deg, #2D7A4E 0%, #1B4332 100%);
+  border-color: #3D9B63;
+  box-shadow: 0 12px 36px rgba(27, 67, 50, 0.32), 0 0 0 3px rgba(61,155,99,0.18);
+  transform: translateY(-4px) scale(1.02);
+}
+
+.culture-card.is-selected::before {
+  background: radial-gradient(circle at 25% 25%, rgba(255,255,255,0.14), transparent 55%);
+  opacity: 1;
+}
+
+.culture-card.is-selected .culture-name {
+  color: #ffffff;
+}
+
+.culture-card.is-selected .culture-icon-wrap {
+  background: rgba(255,255,255,0.12);
+  border-color: rgba(255,255,255,0.20);
+  color: #ffffff;
+}
+
+.culture-card.is-selected .culture-svg {
+  color: #fff;
+}
+
+.culture-card.is-selected .culture-check {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+  color: #A3E635;
+}
+
+/* Card inner layout */
+.culture-card-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 1.35rem 1.25rem 1.2rem;
+  position: relative;
+}
+
+/* Icon wrap */
+.culture-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: rgba(27, 67, 50, 0.06);
+  border: 1px solid rgba(27, 67, 50, 0.10);
+  color: #1B4332;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+  flex-shrink: 0;
+}
+
+.culture-card:hover:not(.is-selected) .culture-icon-wrap {
+  background: rgba(27, 67, 50, 0.10);
+  border-color: rgba(27, 67, 50, 0.16);
+}
+
+.culture-svg {
+  width: 32px;
+  height: 32px;
+  color: #1B4332;
+  transition: color 0.25s ease;
+}
+
+/* Culture name */
+.culture-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f2d1c;
+  letter-spacing: -0.01em;
+  transition: color 0.25s ease;
+}
+
+/* Check mark */
+.culture-check {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  opacity: 0;
+  transform: scale(0.4) rotate(-20deg);
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #A3E635;
+}
+
+/* "Outra cultura" card */
+.culture-card--other .culture-card-inner--other {
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+}
+
+.culture-icon-wrap--other {
+  background: rgba(27, 67, 50, 0.04);
+  border: 1.5px dashed rgba(27, 67, 50, 0.18);
+}
+
+.culture-other-icon {
+  color: #3D9B63;
+  transition: color 0.25s ease;
+}
+
+.culture-card--other.is-selected .culture-other-icon {
+  color: #A3E635;
+}
+
+/* ─── PRODUCT CARDS ─────────────────────────── */
+.product-card {
+  position: relative;
+  background: white;
+  border: 1px solid rgba(168, 213, 182, 0.40);
+  border-radius: 18px;
+  padding: 1.4rem 1.4rem 1.5rem;
+  box-shadow: 0 2px 14px rgba(27,67,50,0.06);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(240,247,242,0.55) 0%, transparent 55%);
+  pointer-events: none;
+}
+
+.product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px rgba(27,67,50,0.11);
+}
+
+/* ─── TESTIMONIAL CARDS ─────────────────────── */
+.testimonial-card {
+  position: relative;
+  background: linear-gradient(145deg, #F5F8F2, #FFFFFF);
+  border: 1px solid rgba(168, 213, 182, 0.45);
+  border-radius: 18px;
+  padding: 1.6rem;
+  box-shadow: 0 2px 14px rgba(27,67,50,0.05);
+  overflow: hidden;
+}
+
+.testimonial-card::after {
+  content: '"';
+  position: absolute;
+  top: 0.8rem;
+  right: 1.2rem;
+  font-size: 5rem;
+  font-family: Georgia, serif;
+  color: rgba(27,67,50,0.06);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ─── STAT CHIPS ─────────────────────────────── */
+.stat-chip {
+  background: white;
+  border: 1px solid rgba(168, 213, 182, 0.45);
+  border-radius: 16px;
+  padding: 1.2rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 10px rgba(27,67,50,0.05);
+}
+
+/* ─── SCROLL REVEAL ─────────────────────────── */
+.cult-anim {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cult-anim.cult-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* ─── FILTERED CONTENT ENTRY ─────────────────── */
+@keyframes content-in {
+  0%   { opacity: 0; transform: translateY(16px) scale(0.98); filter: blur(6px); }
+  100% { opacity: 1; transform: translateY(0)    scale(1);    filter: blur(0); }
+}
+
+.filter-entry {
+  animation: content-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+</style>
+
+
+<script>
+/* ════════════════════════════════════════════════
+   SECTION 2 — CULTURE FILTER LOGIC
+════════════════════════════════════════════════ */
+(function () {
+
+  /* ─ Data ──────────────────────────────────── */
+  const CULTURES = {
+    soja: {
+      label: 'Soja',
+      color: '#2D7A4E',
+      stats: [
+        { val: '68 sc/ha', label: 'Média na safra' },
+        { val: '+22%', label: 'Produtividade' },
+        { val: '3 linhas', label: 'De produtos' },
+      ],
+      products: [
+        { name: 'AplicFoliar Soja', cat: 'Foliar', tag: 'Mais vendido', desc: 'Potencializa o enraizamento e o pegamento de nódulos na fase vegetativa.', benefit: '+18% produtividade', icon: 'solar:leaf-bold' },
+        { name: 'BioMax N', cat: 'Bioestimulante', tag: '', desc: 'Correção rápida de deficiência de nitrogênio com absorção foliar imediata.', benefit: 'Reduz amarelamento', icon: 'solar:test-tube-minimalistic-bold' },
+        { name: 'DefenPro Soja', cat: 'Fungicida Bio', tag: 'Novo', desc: 'Proteção preventiva contra ferrugem asiática. Sem período de carência.', benefit: 'Sem carência', icon: 'solar:shield-check-bold' },
+      ],
+      testimonials: [
+        { name: 'João Mendes', location: 'Sorriso, MT', quote: 'Com os produtos Aplictec consegui 68 sacas por hectare na última safra — 22% acima da minha média histórica.', stat: '68 sc/ha', role: 'Produtor de soja, 4.200 ha' },
+        { name: 'Roberto Paiva', location: 'Cascavel, PR', quote: 'A assistência técnica é diferenciada. Eles acompanham do plantio à colheita e os resultados aparecem.', stat: '+22%', role: 'Produtor rural, 1.800 ha' },
+      ],
+    },
+    milho: {
+      label: 'Milho',
+      color: '#9A7816',
+      stats: [
+        { val: '210 sc/ha', label: 'Média na safra' },
+        { val: '+28%', label: 'Produtividade' },
+        { val: '4 linhas', label: 'De produtos' },
+      ],
+      products: [
+        { name: 'AplicK Plus', cat: 'Foliar', tag: 'Mais vendido', desc: 'Suplementação de potássio e zinco para reduzir acamamento e aumentar espigamento.', benefit: 'Menos acamamento', icon: 'solar:leaf-bold' },
+        { name: 'RadixMax', cat: 'Bioestimulante', tag: '', desc: 'Bioestimulante de raiz para milho safrinha — maior resistência ao estresse hídrico.', benefit: '+40% resistência', icon: 'solar:test-tube-minimalistic-bold' },
+        { name: 'GrãoForte', cat: 'Enchimento', tag: 'Novo', desc: 'Aplicação na R3 para maximizar o peso dos grãos e reduzir perdas na colheita.', benefit: '+8% peso de grão', icon: 'solar:shield-check-bold' },
+      ],
+      testimonials: [
+        { name: 'Marcos Silveira', location: 'Campo Novo do Parecis, MT', quote: 'Usei o RadixMax na safrinha e a diferença foi visível já na V6. Espigas maiores, plantas mais vigorosas.', stat: '210 sc/ha', role: 'Produtor de milho, 2.600 ha' },
+        { name: 'Ana Cristina Lima', location: 'Jataí, GO', quote: 'Os técnicos Aplictec foram essenciais para ajustar as doses no cerrado. Resultado: 28% acima da safra anterior.', stat: '+28%', role: 'Produtora, 900 ha' },
+      ],
+    },
+    algodao: {
+      label: 'Algodão',
+      color: '#7A9260',
+      stats: [
+        { val: '270 @/ha', label: 'Média na safra' },
+        { val: '+19%', label: 'Fibra longa' },
+        { val: '3 linhas', label: 'De produtos' },
+      ],
+      products: [
+        { name: 'FiberMax Boro', cat: 'Micronutriente', tag: 'Mais vendido', desc: 'Suplementação de boro para maximizar o pegamento de maçãs e a qualidade da fibra.', benefit: '+19% fibra longa', icon: 'solar:leaf-bold' },
+        { name: 'AplicCalcio Cotton', cat: 'Foliar', tag: '', desc: 'Cálcio foliar na fase de abertura dos capulhos para reduzir quedas prematuras.', benefit: 'Menos queda de capulho', icon: 'solar:test-tube-minimalistic-bold' },
+        { name: 'BioDefense Plus', cat: 'Biodefensivo', tag: 'Novo', desc: 'Controle biológico de pragas chave no algodão com zero dias de carência.', benefit: 'Sem carência', icon: 'solar:shield-check-bold' },
+      ],
+      testimonials: [
+        { name: 'Cláudio Ferreira', location: 'Primavera do Leste, MT', quote: 'Com o FiberMax Boro fui de 250 para 270 arrobas por hectare. Qualidade da pluma melhorou muito.', stat: '270 @/ha', role: 'Produtor de algodão, 3.100 ha' },
+        { name: 'Roseli Nakamura', location: 'Luís Eduardo Magalhães, BA', quote: 'Reduzi custos com defensivos usando o BioDefense Plus e ainda melhorei o padrão sanitário.', stat: '–18% custo', role: 'Produtora, 1.400 ha' },
+      ],
+    },
+    cana: {
+      label: 'Cana-de-açúcar',
+      color: '#5F7349',
+      stats: [
+        { val: '98 t/ha', label: 'Média na safra' },
+        { val: '+23%', label: 'ATR' },
+        { val: '4 linhas', label: 'De produtos' },
+      ],
+      products: [
+        { name: 'AplicSil Cana', cat: 'Silício Foliar', tag: 'Mais vendido', desc: 'Silício solúvel para maior resistência mecânica e redução de brocas nas soqueiras.', benefit: '–40% broca', icon: 'solar:leaf-bold' },
+        { name: 'MaturPro', cat: 'Maturador', tag: '', desc: 'Maturação programada para maximizar ATR na janela ideal de corte.', benefit: '+23% ATR', icon: 'solar:test-tube-minimalistic-bold' },
+        { name: 'RaizViva Cana', cat: 'Bioestimulante', tag: 'Novo', desc: 'Bioestimulante de perfilhamento para renovação e vigor de soqueiras de 5ª folha.', benefit: '+3 perfilhos/m', icon: 'solar:shield-check-bold' },
+      ],
+      testimonials: [
+        { name: 'Eduardo Chaves', location: 'Ribeirão Preto, SP', quote: 'O MaturPro foi decisivo para acertar o ponto de corte — o ATR subiu 23 pontos na usina.', stat: '+23% ATR', role: 'Usineiro, 18.000 ha' },
+        { name: 'Paula Teixeira', location: 'Caarapó, MS', quote: 'Com o AplicSil reduzi o ataque de broca em 40% — sem químico, sem carência.', stat: '–40% broca', role: 'Produtora, 2.200 ha' },
+      ],
+    },
+    pastagem: {
+      label: 'Pastagem',
+      color: '#445434',
+      stats: [
+        { val: '4,2 UA/ha', label: 'Capacidade' },
+        { val: '+35%', label: 'Massa verde' },
+        { val: '3 linhas', label: 'De produtos' },
+      ],
+      products: [
+        { name: 'PastoVerde N-Foliar', cat: 'Nitrogenado', tag: 'Mais vendido', desc: 'Nitrogênio foliar de absorção rápida para rebrota acelerada na seca.', benefit: '+35% rebrota', icon: 'solar:leaf-bold' },
+        { name: 'AplicS Pastagem', cat: 'Enxofre-Boro', tag: '', desc: 'Suplementação de S e B para forrageiras em solo de cerrado — mais proteína bruta.', benefit: '+18% PB', icon: 'solar:test-tube-minimalistic-bold' },
+        { name: 'BioHerbage', cat: 'Bioestimulante', tag: 'Novo', desc: 'Recuperação de pastagens degradadas via estimulação radical e micorrização.', benefit: '–60% degradação', icon: 'solar:shield-check-bold' },
+      ],
+      testimonials: [
+        { name: 'Henrique Barbosa', location: 'Paraíso do Tocantins, TO', quote: 'Minha pastagem foi de 1,8 UA/ha para 4,2 UA/ha em 2 safras usando o protocolo Aplictec.', stat: '4,2 UA/ha', role: 'Pecuarista, 8.500 ha' },
+        { name: 'Sônia Magalhães', location: 'Campo Grande, MS', quote: 'O PastoVerde N-Foliar virou rotina na nossa fazenda. Rebrota 35% mais rápida que antes.', stat: '+35%', role: 'Produtora, 3.600 ha' },
+      ],
+    },
+    feijao: {
+      label: 'Feijão',
+      color: '#5C4033',
+      stats: [
+        { val: '42 sc/ha', label: 'Média na safra' },
+        { val: '+25%', label: 'Produtividade' },
+        { val: '3 linhas', label: 'De produtos' },
+      ],
+      products: [
+        { name: 'AplicMo Feijão', cat: 'Molibdênio', tag: 'Mais vendido', desc: 'Molibdênio foliar para maximizar a fixação simbiótica de N e o enchimento dos grãos.', benefit: '+25% grãos', icon: 'solar:leaf-bold' },
+        { name: 'FolioZn Feijão', cat: 'Zinco Foliar', tag: '', desc: 'Correção de Zn na fase vegetativa para maior vigor e uniformidade na floração.', benefit: '+12% uniformidade', icon: 'solar:test-tube-minimalistic-bold' },
+        { name: 'BioFertifeijão', cat: 'Bioestimulante', tag: 'Novo', desc: 'Inoculante biológico para redução de ureia e aumento da nodulação.', benefit: '–30% ureia', icon: 'solar:shield-check-bold' },
+      ],
+      testimonials: [
+        { name: 'Vanderlei Souza', location: 'Cristalina, GO', quote: 'Com o AplicMo reduzi a ureia e ainda subi a produtividade de 34 para 42 sacas por hectare.', stat: '42 sc/ha', role: 'Produtor de feijão, 560 ha' },
+        { name: 'Fátima Rodrigues', location: 'Pirapora, MG', quote: 'A assistência técnica da Aplictec fez toda a diferença no 3ª água — salvou minha safra.', stat: '+25%', role: 'Produtora, 280 ha' },
+      ],
+    },
+    outra: {
+      label: 'Outra cultura',
+      color: '#1B4332',
+      stats: [
+        { val: 'Multi', label: 'Culturas' },
+        { val: '200+', label: 'Produtos' },
+        { val: '15+', label: 'Anos no campo' },
+      ],
+      products: [
+        { name: 'AplicFoliar Plus', cat: 'Multicultura', tag: 'Versátil', desc: 'Formulação abrangente de macro e micronutrientes para qualquer lavoura.', benefit: 'Qualquer cultura', icon: 'solar:leaf-bold' },
+        { name: 'BioStart Universal', cat: 'Bioestimulante', tag: '', desc: 'Bioestimulante de arranque recomendado para mais de 40 culturas diferentes.', benefit: '+15% enraizamento', icon: 'solar:test-tube-minimalistic-bold' },
+        { name: 'Consulta Técnica', cat: 'Serviço', tag: 'Gratuito', desc: 'Nossos agrônomos analisam sua lavoura e indicam o protocolo exato para sua cultura.', benefit: 'Gratuito', icon: 'solar:shield-check-bold' },
+      ],
+      testimonials: [
+        { name: 'Diego Yamamoto', location: 'Cascavel, PR', quote: 'Cultivo hortaliças e nunca imaginei encontrar uma empresa que atendesse tão bem culturas especiais.', stat: '+30%', role: 'Produtor hortícola, 80 ha' },
+        { name: 'Carla Esteves', location: 'Asunción, PY', quote: 'Os técnicos Aplictec cruzaram a fronteira para nos atender. Isso diz tudo sobre o comprometimento deles.', stat: '+22%', role: 'Produtora, Paraguai' },
+      ],
+    },
+  };
+
+  /* ─ State ─────────────────────────────────── */
+  let selected = null;
+
+  /* ─ Elements ──────────────────────────────── */
+  const filterBar       = document.getElementById('filter-bar');
+  const filterLabel     = document.getElementById('filter-label');
+  const filterCount     = document.getElementById('filter-count');
+  const clearBtn        = document.getElementById('clear-filter');
+  const resultsDivider  = document.getElementById('results-divider');
+  const filteredContent = document.getElementById('filtered-content');
+  const emptyState      = document.getElementById('empty-state');
+  const statsStrip      = document.getElementById('stats-strip');
+  const productsGrid    = document.getElementById('products-grid');
+  const productsTitle   = document.getElementById('products-title');
+  const testimonialsGrid= document.getElementById('testimonials-grid');
+  const cards           = document.querySelectorAll('.culture-card');
+
+  /* ─ Helpers ───────────────────────────────── */
+  function fadeIn(el, delay = 0) {
+    el.style.display = '';
+    requestAnimationFrame(() => {
+      el.classList.add('filter-entry');
+      el.style.animationDelay = delay + 'ms';
+    });
+  }
+
+  function buildStats(data) {
+    statsStrip.innerHTML = data.stats.map((s, i) => `
+      <div class="stat-chip filter-entry" style="animation-delay:${i * 80}ms">
+        <div class="font-display text-[1.7rem] sm:text-[2rem] font-light tracking-[-0.04em] text-slate-950 leading-none mb-1">${s.val}</div>
+        <div class="font-mono text-[9px] uppercase tracking-[0.20em] text-slate-500">${s.label}</div>
+      </div>
+    `).join('');
+  }
+
+  function buildProducts(data) {
+    const tagColors = { 'Mais vendido': 'bg-forest-100 text-forest-700 border-forest-200/60', 'Novo': 'bg-harvest-100 text-harvest-700 border-harvest-200/60', 'Gratuito': 'bg-sky-50 text-sky-700 border-sky-200/60', 'Versátil': 'bg-sage-100 text-sage-700 border-sage-200/60' };
+    productsTitle.textContent = data.label;
+    productsGrid.innerHTML = data.products.map((p, i) => `
+      <div class="product-card filter-entry" style="animation-delay:${i * 90 + 80}ms">
+        <div class="relative z-10">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div class="flex items-center justify-center w-10 h-10 rounded-xl bg-forest-50 border border-forest-100">
+              <iconify-icon icon="${p.icon}" class="text-forest-600" width="19"></iconify-icon>
+            </div>
+            ${p.tag ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full border text-[10px] font-semibold font-mono tracking-[0.12em] uppercase ${tagColors[p.tag] || 'bg-slate-50 text-slate-500 border-slate-200'}">${p.tag}</span>` : ''}
+          </div>
+          <div class="font-mono text-[10px] uppercase tracking-[0.20em] text-forest-600 mb-1">${p.cat}</div>
+          <h4 class="font-display text-[1.05rem] font-semibold text-slate-900 tracking-tight mb-2">${p.name}</h4>
+          <p class="font-body text-[0.85rem] text-slate-500 leading-[1.65] mb-4">${p.desc}</p>
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-forest-700 bg-forest-50 border border-forest-100 rounded-full px-2.5 py-1">
+              <iconify-icon icon="solar:arrow-up-bold" width="10"></iconify-icon>
+              ${p.benefit}
+            </span>
+            <a href="#" class="text-[12px] font-medium text-slate-400 hover:text-forest-700 transition-colors inline-flex items-center gap-1">
+              Ver produto
+              <iconify-icon icon="solar:arrow-right-linear" width="11"></iconify-icon>
+            </a>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function buildTestimonials(data) {
+    testimonialsGrid.innerHTML = data.testimonials.map((t, i) => `
+      <div class="testimonial-card filter-entry" style="animation-delay:${i * 100 + 200}ms">
+        <div class="flex items-start gap-4 mb-4">
+          <div class="flex-shrink-0 w-11 h-11 rounded-full bg-gradient-to-br from-forest-200 to-forest-400 flex items-center justify-center">
+            <span class="font-display text-white font-semibold text-sm">${t.name.charAt(0)}</span>
+          </div>
+          <div>
+            <div class="font-display text-[0.92rem] font-semibold text-slate-900">${t.name}</div>
+            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500 mt-0.5">${t.location}</div>
+            <div class="font-body text-[11px] text-slate-400 mt-0.5">${t.role}</div>
+          </div>
+          <div class="ml-auto flex-shrink-0 font-display text-[1.3rem] font-light tracking-[-0.04em] text-forest-700 leading-none">${t.stat}</div>
+        </div>
+        <p class="font-body text-[0.88rem] text-slate-600 leading-[1.7] italic">"${t.quote}"</p>
+        <div class="mt-4 flex items-center gap-1">
+          ${[1,2,3,4,5].map(() => `<iconify-icon icon="solar:star-bold" class="text-harvest-400" width="12"></iconify-icon>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  /* ─ Select culture ────────────────────────── */
+  function selectCulture(key) {
+    selected = key;
+    const data = CULTURES[key];
+
+    /* Update card states */
+    cards.forEach(c => {
+      c.classList.toggle('is-selected', c.dataset.culture === key);
+    });
+
+    /* Filter bar */
+    filterBar.style.display = '';
+    filterBar.classList.add('filter-entry');
+    filterBar.style.animationDelay = '0ms';
+    filterLabel.textContent = data.label;
+    filterCount.textContent = `${data.products.length} produtos · ${data.testimonials.length} depoimentos`;
+
+    /* Divider + content */
+    resultsDivider.style.display = '';
+    filteredContent.style.display = '';
+    emptyState.style.display = 'none';
+
+    /* Build content */
+    buildStats(data);
+    buildProducts(data);
+    buildTestimonials(data);
+
+    /* Scroll to results (smooth, slight offset) */
+    setTimeout(() => {
+      const offset = resultsDivider.getBoundingClientRect().top + window.scrollY - 100;
+      window.scrollTo({ top: offset, behavior: 'smooth' });
+    }, 100);
+  }
+
+  /* ─ Clear filter ─────────────────────────── */
+  function clearFilter() {
+    selected = null;
+    cards.forEach(c => c.classList.remove('is-selected'));
+    filterBar.style.display = 'none';
+    resultsDivider.style.display = 'none';
+    filteredContent.style.display = 'none';
+    emptyState.style.display = '';
+  }
+
+  /* ─ Bind events ───────────────────────────── */
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const key = card.dataset.culture;
+      if (selected === key) {
+        clearFilter();
+      } else {
+        selectCulture(key);
+      }
+    });
+  });
+
+  clearBtn.addEventListener('click', clearFilter);
+
+  /* ─ Scroll reveal for section ─────────────── */
+  const cultAnims = document.querySelectorAll('.cult-anim');
+  const cultObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const delay = parseInt(entry.target.dataset.delay || 0);
+        setTimeout(() => entry.target.classList.add('cult-visible'), delay);
+        cultObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  cultAnims.forEach(el => cultObserver.observe(el));
+
+})();
+</script>
+
+
+<!-- ══════════════════════════════════════════════════
+     SEÇÃO 3 — PROVA DE RESULTADO
+══════════════════════════════════════════════════ -->
+<section id="prova" class="relative overflow-hidden">
+
+  <!-- Transição section 2 → escuro -->
+  <div class="absolute top-0 left-0 right-0 h-28 bg-gradient-to-b from-[#FAF8F0] to-transparent z-10 pointer-events-none"></div>
+
+  <!-- Fundo escuro profundo -->
+  <div class="absolute inset-0 bg-[#07170E]"></div>
+  <div class="absolute inset-0 bg-gradient-to-br from-[#0D2619] via-[#071710] to-[#040E09]"></div>
+
+  <!-- Grid sutil -->
+  <div class="absolute inset-0 pointer-events-none" style="opacity:.03">
+    <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="prv-grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M 52 0 L 0 0 0 52" fill="none" stroke="#3D9B63" stroke-width="0.6"/></pattern></defs>
+      <rect width="100%" height="100%" fill="url(#prv-grid)"/>
+    </svg>
+  </div>
+
+  <!-- Glows decorativos -->
+  <div class="absolute top-[8%] right-[-5%] w-[560px] h-[560px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(45,122,78,0.12) 0%,transparent 70%);"></div>
+  <div class="absolute bottom-[10%] left-[-8%] w-[480px] h-[480px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(242,201,76,0.07) 0%,transparent 65%);"></div>
+  <div class="absolute top-[45%] left-[35%] w-[380px] h-[380px] rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(27,67,50,0.18) 0%,transparent 65%);"></div>
+
+  <!-- Noise grain -->
+  <div class="absolute inset-0 pointer-events-none" style="opacity:.04;background-image:url('data:image/svg+xml,%3Csvg viewBox=%220 0 256 256%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%224%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22/%3E%3C/svg%3E');background-size:256px 256px;"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-6 md:px-8 lg:px-12 pt-36 pb-28 lg:pt-44 lg:pb-36">
+
+    <!-- ═══ 1. HEADER ═══ -->
+    <div class="max-w-3xl mx-auto text-center mb-20 s3-anim" data-s3delay="0">
+      <div class="inline-flex items-center gap-2.5 rounded-full border px-4 py-2 mb-7" style="border-color:rgba(61,155,99,0.30);background:rgba(61,155,99,0.07);backdrop-filter:blur(12px);">
+        <span class="w-1.5 h-1.5 rounded-full bg-forest-400"></span>
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-forest-400">03 / Prova de Resultado</span>
+      </div>
+      <h2 class="font-display text-[2.4rem] sm:text-[3.2rem] lg:text-[3.9rem] leading-[1.04] tracking-[-0.045em] text-white font-light mb-5">
+        Resultados comprovados<br>
+        <span class="text-forest-400 font-medium">em lavoura.</span>
+      </h2>
+      <p class="font-body text-[1.05rem] leading-[1.75] max-w-[520px] mx-auto" style="color:rgba(255,255,255,0.52);">
+        Mais de 3 milhões de hectares atendidos nos últimos 3 anos — soja, milho, algodão e cana, do Paraná ao Mato Grosso.
+      </p>
+    </div>
+
+    <!-- ═══ 2. METRIC CARDS ═══ -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5 mb-24">
+
+      <!-- Card 1 — Soja / MT -->
+      <div class="s3-metric-card s3-anim" data-s3delay="80">
+        <div class="s3-metric-inner">
+          <div class="s3-metric-accent" style="--acc:#3D9B63;"></div>
+          <div class="s3-metric-top">
+            <span class="s3-metric-prefix">+</span>
+            <span class="s3-metric-num" data-target="12" data-suffix="">12</span>
+            <span class="s3-metric-unit">sc/ha</span>
+          </div>
+          <p class="s3-metric-desc">de aumento médio na produtividade</p>
+          <div class="s3-metric-footer">
+            <span class="s3-badge s3-badge--green">Soja</span>
+            <span class="s3-badge s3-badge--earth">Mato Grosso</span>
+          </div>
+          <div class="s3-metric-note">Ensaio comparativo · O-Citro · Safra 2023/24</div>
+        </div>
+      </div>
+
+      <!-- Card 2 — Milho / PR -->
+      <div class="s3-metric-card s3-anim" data-s3delay="160">
+        <div class="s3-metric-inner">
+          <div class="s3-metric-accent" style="--acc:#F2C94C;"></div>
+          <div class="s3-metric-top">
+            <span class="s3-metric-prefix">+</span>
+            <span class="s3-metric-num" data-target="18" data-suffix="%">18%</span>
+          </div>
+          <p class="s3-metric-desc">no stand de plantas emergidas</p>
+          <div class="s3-metric-footer">
+            <span class="s3-badge s3-badge--harvest">Milho</span>
+            <span class="s3-badge s3-badge--earth">Paraná</span>
+          </div>
+          <div class="s3-metric-note">Dados de campo · RadixMax · Safra 2023/24</div>
+        </div>
+      </div>
+
+      <!-- Card 3 — Algodão / GO -->
+      <div class="s3-metric-card s3-anim" data-s3delay="240">
+        <div class="s3-metric-inner">
+          <div class="s3-metric-accent" style="--acc:#96AC7E;"></div>
+          <div class="s3-metric-top">
+            <span class="s3-metric-prefix">−</span>
+            <span class="s3-metric-num" data-target="22" data-suffix="%">22%</span>
+          </div>
+          <p class="s3-metric-desc">no custo com defensivos por hectare</p>
+          <div class="s3-metric-footer">
+            <span class="s3-badge s3-badge--sage">Algodão</span>
+            <span class="s3-badge s3-badge--earth">Goiás</span>
+          </div>
+          <div class="s3-metric-note">Relato documentado · BioDefense Plus · Safra 2023/24</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ═══ 3. ANTES × DEPOIS ═══ -->
+    <div class="mb-24 s3-anim" data-s3delay="0">
+      <div class="flex items-center gap-3 mb-8">
+        <div class="h-px flex-1" style="background:linear-gradient(90deg,transparent,rgba(61,155,99,0.35));"></div>
+        <span class="font-mono text-[10px] uppercase tracking-[0.26em]" style="color:rgba(255,255,255,0.30);">Comparativo de campo</span>
+        <div class="h-px flex-1" style="background:linear-gradient(270deg,transparent,rgba(61,155,99,0.35));"></div>
+      </div>
+
+      <div class="relative rounded-3xl overflow-hidden border" style="border-color:rgba(61,155,99,0.15);box-shadow:0 24px 80px rgba(0,0,0,0.45);">
+        <!-- Comparison slider container -->
+        <div id="comparison-wrap" class="relative w-full select-none" style="aspect-ratio:16/7;cursor:col-resize;">
+
+          <!-- BEFORE (full width, underneath) -->
+          <div class="absolute inset-0">
+            <img src="assets/Whisk_3284a1ad3cb4b979a01499c3f0d0387ddr.jpeg"
+                 alt="Lavoura sem Aplictec"
+                 class="w-full h-full object-cover"
+                 style="filter:saturate(0.45) brightness(0.75) sepia(0.3);">
+            <div class="absolute inset-0" style="background:linear-gradient(90deg,transparent 60%,rgba(7,23,14,0.7) 100%);"></div>
+            <div class="absolute top-4 left-5 sm:top-6 sm:left-7">
+              <span class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold font-mono uppercase tracking-[0.18em]" style="background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.18);color:rgba(255,255,255,0.75);backdrop-filter:blur(8px);">
+                <span class="w-2 h-2 rounded-full bg-red-400/70"></span>
+                Sem Aplictec
+              </span>
+            </div>
+            <div class="absolute bottom-4 left-5 sm:bottom-6 sm:left-7">
+              <span class="font-mono text-[9px] uppercase tracking-[0.18em]" style="color:rgba(255,255,255,0.35);">Jun / 2023 · Soja V6</span>
+            </div>
+          </div>
+
+          <!-- AFTER (clipped by slider) -->
+          <div id="after-panel" class="absolute inset-0 overflow-hidden" style="clip-path:inset(0 50% 0 0);">
+            <img src="assets/Whisk_e838dea39c06196ab1348cef09f60004dr.jpeg"
+                 alt="Lavoura com Aplictec"
+                 class="w-full h-full object-cover"
+                 style="filter:saturate(1.1) brightness(1.0);">
+            <div class="absolute inset-0" style="background:linear-gradient(270deg,transparent 60%,rgba(7,23,14,0.5) 100%);"></div>
+            <div class="absolute top-4 right-5 sm:top-6 sm:right-7">
+              <span class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[11px] font-semibold font-mono uppercase tracking-[0.18em]" style="background:rgba(27,67,50,0.65);border:1px solid rgba(61,155,99,0.40);color:rgba(255,255,255,0.90);backdrop-filter:blur(8px);">
+                <span class="w-2 h-2 rounded-full bg-forest-400"></span>
+                Com Aplictec
+              </span>
+            </div>
+            <div class="absolute bottom-4 right-5 sm:bottom-6 sm:right-7">
+              <span class="font-mono text-[9px] uppercase tracking-[0.18em]" style="color:rgba(255,255,255,0.35);">Jun / 2023 · Soja V6</span>
+            </div>
+          </div>
+
+          <!-- Drag handle line -->
+          <div id="compare-line" class="absolute top-0 bottom-0 z-20 pointer-events-none" style="left:50%;transform:translateX(-50%);">
+            <div class="absolute inset-y-0 left-0 w-px" style="background:linear-gradient(180deg,transparent 5%,rgba(255,255,255,0.65) 20%,rgba(255,255,255,0.65) 80%,transparent 95%);"></div>
+            <!-- Handle circle -->
+            <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-11 h-11 rounded-full flex items-center justify-center" style="background:rgba(255,255,255,0.95);box-shadow:0 4px 20px rgba(0,0,0,0.35),0 0 0 3px rgba(61,155,99,0.40);">
+              <iconify-icon icon="solar:alt-arrow-left-bold" width="10" style="color:#1B4332;margin-right:2px;"></iconify-icon>
+              <iconify-icon icon="solar:alt-arrow-right-bold" width="10" style="color:#1B4332;margin-left:2px;"></iconify-icon>
+            </div>
+          </div>
+
+          <!-- Invisible range input for accessibility + interaction -->
+          <input id="compare-range" type="range" min="0" max="100" value="50"
+                 class="absolute inset-0 w-full h-full opacity-0 cursor-col-resize z-30"
+                 style="margin:0;">
+        </div>
+
+        <!-- Caption -->
+        <div class="px-6 py-4" style="background:rgba(7,23,14,0.80);border-top:1px solid rgba(61,155,99,0.14);">
+          <p class="font-mono text-[10px] sm:text-[11px] leading-[1.6]" style="color:rgba(255,255,255,0.42);">
+            Mesma fazenda, mesma safra, talhões adjacentes. &nbsp;Produto aplicado: O-Citro. &nbsp;Cultura: Soja. &nbsp;Local: Sorriso / MT. &nbsp;Safra 2023/24.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 4. DEPOIMENTO EM DESTAQUE ═══ -->
+    <div class="mb-20 s3-anim" data-s3delay="0">
+      <div class="relative rounded-3xl overflow-hidden" style="background:rgba(255,255,255,0.04);border:1px solid rgba(61,155,99,0.16);box-shadow:0 32px 80px rgba(0,0,0,0.35);">
+
+        <!-- Inner highlight -->
+        <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 70% 60% at 15% 30%, rgba(45,122,78,0.08), transparent 55%);"></div>
+        <div class="absolute top-0 inset-x-0 h-px" style="background:linear-gradient(90deg,transparent,rgba(61,155,99,0.40),transparent);"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-[340px,1fr] gap-0">
+
+          <!-- Photo side -->
+          <div class="relative lg:border-r" style="border-color:rgba(61,155,99,0.14);">
+            <div class="flex flex-col items-center justify-center p-8 lg:p-10 h-full min-h-[260px]">
+              <!-- Avatar -->
+              <div class="relative mb-6">
+                <div class="w-24 h-24 rounded-full flex items-center justify-center text-white font-display text-3xl font-light shadow-[0_8px_32px_rgba(0,0,0,0.40)]" style="background:linear-gradient(145deg,#2D7A4E,#1B4332);">
+                  CM
+                </div>
+                <!-- Verified ring -->
+                <div class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full flex items-center justify-center" style="background:linear-gradient(135deg,#3D9B63,#2D7A4E);border:2px solid #07170E;">
+                  <iconify-icon icon="solar:verified-check-bold" class="text-white" width="14"></iconify-icon>
+                </div>
+                <!-- Pulse ring -->
+                <div class="absolute inset-0 rounded-full border-2 s3-pulse-ring" style="border-color:rgba(61,155,99,0.30);"></div>
+              </div>
+              <!-- Identity -->
+              <div class="text-center">
+                <div class="font-display text-[1.05rem] font-semibold text-white mb-1">Carlos Mendes</div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.18em] mb-3" style="color:rgba(255,255,255,0.45);">Sorriso / MT</div>
+                <!-- Tags row -->
+                <div class="flex flex-wrap items-center justify-center gap-1.5">
+                  <span class="s3-badge s3-badge--green">Soja</span>
+                  <span class="s3-badge s3-badge--earth">800 ha</span>
+                  <span class="s3-badge s3-badge--dim">Safra 2023/24</span>
+                </div>
+              </div>
+              <!-- Stars -->
+              <div class="flex items-center gap-1 mt-4">
+                <iconify-icon icon="solar:star-bold" style="color:#F2C94C;" width="14"></iconify-icon>
+                <iconify-icon icon="solar:star-bold" style="color:#F2C94C;" width="14"></iconify-icon>
+                <iconify-icon icon="solar:star-bold" style="color:#F2C94C;" width="14"></iconify-icon>
+                <iconify-icon icon="solar:star-bold" style="color:#F2C94C;" width="14"></iconify-icon>
+                <iconify-icon icon="solar:star-bold" style="color:#F2C94C;" width="14"></iconify-icon>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quote side -->
+          <div class="relative p-8 lg:p-12 flex flex-col justify-between">
+            <!-- Quote mark decorativo -->
+            <div class="absolute top-8 right-8 font-display text-[7rem] leading-none pointer-events-none font-bold" style="color:rgba(61,155,99,0.06);">"</div>
+
+            <div>
+              <div class="font-mono text-[10px] uppercase tracking-[0.24em] mb-5" style="color:rgba(61,155,99,0.70);">Depoimento verificado</div>
+              <blockquote class="font-display text-[1.15rem] sm:text-[1.28rem] leading-[1.75] font-light mb-8" style="color:rgba(255,255,255,0.88);">
+                "Apliquei o <strong class="font-semibold text-forest-400">O-Citro</strong> pela primeira vez na safra 23/24 e tive
+                <strong class="font-semibold text-white">11 sacos a mais por hectare</strong> em relação ao talhão
+                sem aplicação. O custo do produto se pagou ainda na primeira semana de colheita.
+                Já fechei contrato para a próxima safra."
+              </blockquote>
+            </div>
+
+            <!-- Metric highlight + video CTA -->
+            <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+              <!-- Highlighted result -->
+              <div class="flex items-center gap-4 rounded-2xl px-5 py-4" style="background:rgba(61,155,99,0.10);border:1px solid rgba(61,155,99,0.20);">
+                <div class="font-display text-[2.2rem] font-light tracking-[-0.05em] leading-none text-white">+11</div>
+                <div>
+                  <div class="font-display text-[0.82rem] font-semibold text-white">sacos/ha</div>
+                  <div class="font-mono text-[9px] uppercase tracking-[0.16em]" style="color:rgba(255,255,255,0.40);">acima do talhão controle</div>
+                </div>
+              </div>
+              <!-- Video button -->
+              <button id="open-video-modal" class="s3-video-btn">
+                <div class="s3-play-ring">
+                  <iconify-icon icon="solar:play-bold" class="text-white" width="14" style="margin-left:2px;"></iconify-icon>
+                </div>
+                <div>
+                  <div class="text-white font-display text-[0.88rem] font-semibold">Ver relato em vídeo</div>
+                  <div class="font-mono text-[9px] uppercase tracking-[0.16em]" style="color:rgba(255,255,255,0.38);">1 min · gravado na lavoura</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ 5. MINI-VIDEO THUMBNAIL ═══ -->
+    <div class="mb-24 s3-anim" data-s3delay="0">
+      <div class="max-w-2xl mx-auto">
+        <div id="video-thumb-wrap" class="relative rounded-2xl overflow-hidden cursor-pointer group" style="aspect-ratio:16/9;background:#040E09;border:1px solid rgba(61,155,99,0.14);box-shadow:0 20px 60px rgba(0,0,0,0.45);">
+          <!-- Thumbnail BG gradient (simulação) -->
+          <div class="absolute inset-0" style="background:linear-gradient(145deg,#0D2619 0%,#143526 40%,#1B4332 100%);"></div>
+          <!-- Organic overlay pattern -->
+          <div class="absolute inset-0 opacity-30" style="background-image:repeating-linear-gradient(45deg,rgba(61,155,99,0.06) 0px,rgba(61,155,99,0.06) 1px,transparent 1px,transparent 40px),repeating-linear-gradient(-45deg,rgba(61,155,99,0.04) 0px,rgba(61,155,99,0.04) 1px,transparent 1px,transparent 40px);"></div>
+          <!-- Field silhouette -->
+          <div class="absolute bottom-0 left-0 right-0 h-[45%]" style="background:linear-gradient(180deg,transparent,rgba(3,10,6,0.85));"></div>
+          <div class="absolute bottom-0 left-0 right-0 h-20" style="background:rgba(3,10,6,0.60);"></div>
+
+          <!-- Producer label -->
+          <div class="absolute top-5 left-5 flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center text-white font-display text-xs font-semibold" style="background:linear-gradient(135deg,#2D7A4E,#1B4332);border:1.5px solid rgba(61,155,99,0.45);">
+              CM
+            </div>
+            <div>
+              <div class="font-display text-[0.8rem] font-semibold text-white">Carlos Mendes</div>
+              <div class="font-mono text-[9px] uppercase tracking-[0.16em]" style="color:rgba(255,255,255,0.40);">Sorriso · MT</div>
+            </div>
+          </div>
+
+          <!-- Duration badge -->
+          <div class="absolute top-5 right-5 rounded-full px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em]" style="background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.70);backdrop-filter:blur(6px);">
+            1:04
+          </div>
+
+          <!-- Play button -->
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="s3-big-play group-hover:scale-110 transition-transform duration-300">
+              <div class="s3-big-play-ring"></div>
+              <div class="s3-big-play-ring s3-big-play-ring--delay"></div>
+              <div class="s3-big-play-inner">
+                <iconify-icon icon="solar:play-bold" class="text-white" width="22" style="margin-left:3px;"></iconify-icon>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom caption -->
+          <div class="absolute bottom-5 left-5 right-5 flex items-end justify-between">
+            <div>
+              <div class="font-display text-[0.82rem] font-semibold text-white mb-0.5">"Resultado que eu nunca tinha visto em 20 anos de lavoura."</div>
+              <div class="font-mono text-[9px] uppercase tracking-[0.16em]" style="color:rgba(255,255,255,0.38);">Gravado na lavoura · sem edição</div>
+            </div>
+          </div>
+
+          <!-- Hover overlay -->
+          <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style="background:rgba(27,67,50,0.15);"></div>
+        </div>
+
+        <p class="text-center font-mono text-[10px] uppercase tracking-[0.22em] mt-4" style="color:rgba(255,255,255,0.22);">
+          Clique para assistir — sem autoplay
+        </p>
+      </div>
+    </div>
+
+    <!-- ═══ 6. CARROSSEL DE DEPOIMENTOS ═══ -->
+    <div class="mb-24 s3-anim" data-s3delay="0">
+
+      <!-- Header + filtros -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-8">
+        <h3 class="font-display text-[1.5rem] sm:text-[1.8rem] font-light tracking-[-0.035em] text-white">
+          Mais produtores que <span class="text-forest-400 font-medium">confiam</span>
+        </h3>
+        <!-- Filter tabs -->
+        <div id="s3-culture-tabs" class="flex items-center gap-1.5 flex-wrap">
+          <button class="s3-tab s3-tab--active" data-tab="todos">Todos</button>
+          <button class="s3-tab" data-tab="soja">Soja</button>
+          <button class="s3-tab" data-tab="milho">Milho</button>
+          <button class="s3-tab" data-tab="algodao">Algodão</button>
+          <button class="s3-tab" data-tab="cana">Cana</button>
+        </div>
+      </div>
+
+      <!-- Cards grid -->
+      <div id="s3-testimonials-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- preenchido pelo JS -->
+      </div>
+
+      <!-- Navigation dots -->
+      <div class="flex items-center justify-center gap-2 mt-8" id="s3-carousel-dots">
+        <!-- preenchido pelo JS -->
+      </div>
+    </div>
+
+    <!-- ═══ 7. CTA DE FECHAMENTO ═══ -->
+    <div class="relative rounded-3xl overflow-hidden s3-anim" data-s3delay="0">
+      <!-- Background -->
+      <div class="absolute inset-0" style="background:linear-gradient(145deg,#1B4332 0%,#0D2619 60%,#07170E 100%);"></div>
+      <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(61,155,99,0.15),transparent 60%);"></div>
+      <!-- Top border glow -->
+      <div class="absolute top-0 inset-x-0 h-px" style="background:linear-gradient(90deg,transparent 5%,rgba(61,155,99,0.55) 30%,rgba(242,201,76,0.35) 50%,rgba(61,155,99,0.55) 70%,transparent 95%);"></div>
+      <!-- Dots pattern -->
+      <div class="absolute inset-0 opacity-[0.04]" style="background-image:radial-gradient(rgba(255,255,255,0.9) 1px,transparent 1px);background-size:28px 28px;"></div>
+
+      <div class="relative z-10 text-center px-8 py-16 sm:py-20">
+        <!-- Eyebrow -->
+        <div class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 mb-7" style="background:rgba(61,155,99,0.12);border:1px solid rgba(61,155,99,0.28);">
+          <span class="w-1.5 h-1.5 rounded-full bg-forest-400 animate-pulse"></span>
+          <span class="font-mono text-[10px] uppercase tracking-[0.26em] text-forest-400">Próximo passo</span>
+        </div>
+
+        <h2 class="font-display text-[2rem] sm:text-[2.8rem] lg:text-[3.4rem] leading-[1.08] tracking-[-0.045em] text-white font-light mb-4">
+          Quer esse resultado<br>
+          <span class="font-medium text-forest-300">na sua lavoura?</span>
+        </h2>
+        <p class="font-body text-[1rem] sm:text-[1.1rem] leading-[1.7] max-w-[460px] mx-auto mb-10" style="color:rgba(255,255,255,0.52);">
+          Fale com um especialista e descubra qual produto é ideal para a sua cultura e região.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <!-- WhatsApp -->
+          <a id="whatsapp-cta"
+             href="https://wa.me/5541999999999?text=Ol%C3%A1%21+Vi+os+resultados+no+site+e+quero+saber+mais+sobre+os+produtos+para+minha+lavoura."
+             target="_blank" rel="noopener noreferrer"
+             class="s3-whatsapp-btn">
+            <div class="s3-whatsapp-btn__inner">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.137.563 4.14 1.534 5.878L0 24l6.272-1.515A11.944 11.944 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.809 9.809 0 01-5.034-1.386l-.36-.215-3.724.899.938-3.617-.236-.374A9.779 9.779 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182c5.43 0 9.818 4.388 9.818 9.818 0 5.43-4.388 9.818-9.818 9.818z"/></svg>
+              <span>Falar no WhatsApp agora</span>
+              <iconify-icon icon="solar:arrow-right-linear" width="15" class="opacity-80"></iconify-icon>
+            </div>
+          </a>
+          <!-- Secondary -->
+          <a href="#cultura" class="s3-ghost-btn">
+            <span class="flex items-center gap-2">
+              Ver produtos por cultura
+              <iconify-icon icon="solar:alt-arrow-up-linear" width="14" class="opacity-60"></iconify-icon>
+            </span>
+          </a>
+        </div>
+
+        <!-- Social proof below buttons -->
+        <div class="flex items-center justify-center gap-6 mt-10 flex-wrap">
+          <div class="flex items-center gap-2">
+            <div class="flex -space-x-2">
+              <div class="w-7 h-7 rounded-full border-2 flex items-center justify-center font-display text-[9px] font-bold text-white" style="border-color:#07170E;background:linear-gradient(135deg,#2D7A4E,#1B4332);">JM</div>
+              <div class="w-7 h-7 rounded-full border-2 flex items-center justify-center font-display text-[9px] font-bold text-white" style="border-color:#07170E;background:linear-gradient(135deg,#3D9B63,#2D7A4E);">RP</div>
+              <div class="w-7 h-7 rounded-full border-2 flex items-center justify-center font-display text-[9px] font-bold text-white" style="border-color:#07170E;background:linear-gradient(135deg,#6DB88A,#3D9B63);">MS</div>
+              <div class="w-7 h-7 rounded-full border-2 flex items-center justify-center font-mono text-[8px] text-white" style="border-color:#07170E;background:rgba(27,67,50,0.8);">+8k</div>
+            </div>
+            <span class="font-body text-[0.8rem]" style="color:rgba(255,255,255,0.42);">+8.000 produtores atendidos</span>
+          </div>
+          <span style="color:rgba(255,255,255,0.15);">·</span>
+          <div class="flex items-center gap-1.5">
+            <iconify-icon icon="solar:shield-check-bold" style="color:#3D9B63;" width="14"></iconify-icon>
+            <span class="font-body text-[0.8rem]" style="color:rgba(255,255,255,0.42);">Sem compromisso</span>
+          </div>
+          <span style="color:rgba(255,255,255,0.15);">·</span>
+          <div class="flex items-center gap-1.5">
+            <iconify-icon icon="solar:clock-circle-bold" style="color:#3D9B63;" width="14"></iconify-icon>
+            <span class="font-body text-[0.8rem]" style="color:rgba(255,255,255,0.42);">Resposta em até 2h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /max-w-7xl -->
+</section>
+
+
+<style>
+/* ══════════════════════════════════════════════
+   SECTION 3 — STYLES
+══════════════════════════════════════════════ */
+
+/* ─ Scroll reveal ─ */
+.s3-anim {
+  opacity: 0;
+  transform: translateY(28px);
+  filter: blur(5px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.s3-anim.s3-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* ─ Metric cards ─ */
+.s3-metric-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(61,155,99,0.14);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+  transition: transform 0.35s cubic-bezier(0.16,1,0.3,1),
+              box-shadow 0.35s cubic-bezier(0.16,1,0.3,1),
+              border-color 0.3s ease;
+}
+.s3-metric-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 52px rgba(0,0,0,0.40);
+  border-color: rgba(61,155,99,0.28);
+}
+.s3-metric-inner {
+  padding: 1.75rem 1.75rem 1.5rem;
+  position: relative;
+  z-index: 1;
+}
+/* Coloured top accent bar */
+.s3-metric-accent {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--acc, #3D9B63);
+  box-shadow: 0 0 16px var(--acc, #3D9B63);
+  opacity: 0.75;
+}
+/* Inner highlight */
+.s3-metric-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(255,255,255,0.04), transparent 55%);
+  pointer-events: none;
+}
+.s3-metric-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.25rem;
+  margin-bottom: 0.6rem;
+  line-height: 1;
+}
+.s3-metric-prefix {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: -0.04em;
+}
+.s3-metric-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4rem);
+  font-weight: 200;
+  color: #ffffff;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.s3-metric-unit {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.45);
+  letter-spacing: -0.02em;
+  align-self: flex-end;
+  padding-bottom: 0.35rem;
+}
+.s3-metric-desc {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: rgba(255,255,255,0.52);
+  margin-bottom: 1.1rem;
+}
+.s3-metric-footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+.s3-metric-note {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: rgba(255,255,255,0.22);
+}
+
+/* ─ Badges ─ */
+.s3-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 400;
+}
+.s3-badge--green {
+  background: rgba(61,155,99,0.15);
+  border: 1px solid rgba(61,155,99,0.28);
+  color: #6DB88A;
+}
+.s3-badge--harvest {
+  background: rgba(242,201,76,0.12);
+  border: 1px solid rgba(242,201,76,0.25);
+  color: #E0B534;
+}
+.s3-badge--sage {
+  background: rgba(150,172,126,0.14);
+  border: 1px solid rgba(150,172,126,0.25);
+  color: #96AC7E;
+}
+.s3-badge--earth {
+  background: rgba(197,168,130,0.10);
+  border: 1px solid rgba(197,168,130,0.20);
+  color: rgba(197,168,130,0.75);
+}
+.s3-badge--dim {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.38);
+}
+
+/* ─ Pulse ring on avatar ─ */
+@keyframes s3-ring {
+  0%   { transform: scale(1);   opacity: 0.6; }
+  100% { transform: scale(1.55); opacity: 0; }
+}
+.s3-pulse-ring {
+  animation: s3-ring 2.5s ease-out infinite;
+}
+
+/* ─ Video button (text + play) ─ */
+.s3-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  padding: 0.75rem 1.1rem;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.s3-video-btn:hover {
+  background: rgba(255,255,255,0.09);
+  border-color: rgba(61,155,99,0.30);
+  transform: translateY(-2px);
+}
+.s3-play-ring {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3D9B63, #1B4332);
+  border: 1px solid rgba(61,155,99,0.50);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(27,67,50,0.45);
+  transition: transform 0.3s ease;
+}
+.s3-video-btn:hover .s3-play-ring {
+  transform: scale(1.08);
+}
+
+/* ─ Big play button ─ */
+.s3-big-play {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+.s3-big-play-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.30);
+  animation: s3-ring 2s ease-out infinite;
+}
+.s3-big-play-ring--delay {
+  animation-delay: 1s;
+}
+.s3-big-play-inner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+}
+.s3-big-play-inner iconify-icon {
+  color: #1B4332;
+}
+
+/* ─ Carousel filter tabs ─ */
+.s3-tab {
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.42);
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.09);
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+.s3-tab:hover:not(.s3-tab--active) {
+  color: rgba(255,255,255,0.70);
+  border-color: rgba(255,255,255,0.18);
+}
+.s3-tab--active {
+  background: rgba(61,155,99,0.16);
+  border-color: rgba(61,155,99,0.35);
+  color: #6DB88A;
+  box-shadow: 0 2px 10px rgba(27,67,50,0.20);
+}
+
+/* ─ Testimonial mini cards ─ */
+.s3-tcard {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 18px;
+  padding: 1.4rem;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.s3-tcard::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(255,255,255,0.03), transparent 55%);
+  pointer-events: none;
+}
+.s3-tcard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(61,155,99,0.20);
+  box-shadow: 0 12px 36px rgba(0,0,0,0.30);
+}
+
+/* Card entry animation */
+@keyframes s3card-in {
+  0%   { opacity: 0; transform: translateY(14px) scale(0.97); filter: blur(4px); }
+  100% { opacity: 1; transform: translateY(0)    scale(1);    filter: blur(0); }
+}
+.s3-tcard-entry {
+  animation: s3card-in 0.5s cubic-bezier(0.16,1,0.3,1) forwards;
+  opacity: 0;
+}
+
+/* ─ WhatsApp button ─ */
+.s3-whatsapp-btn {
+  display: inline-flex;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.s3-whatsapp-btn:hover {
+  transform: translateY(-3px);
+}
+.s3-whatsapp-btn__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 56px;
+  padding: 0 2rem;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #25D366 0%, #128C50 100%);
+  border: 1px solid rgba(37,211,102,0.45);
+  box-shadow: 0 12px 36px rgba(37,211,102,0.28), 0 0 0 1px rgba(255,255,255,0.04) inset, inset 0 1px 0 rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease;
+}
+.s3-whatsapp-btn:hover .s3-whatsapp-btn__inner {
+  box-shadow: 0 18px 48px rgba(37,211,102,0.38);
+}
+.s3-whatsapp-btn__inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 25% 30%, rgba(255,255,255,0.18), transparent 50%);
+}
+
+/* ─ Ghost CTA ─ */
+.s3-ghost-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.13);
+  text-decoration: none;
+  backdrop-filter: blur(12px);
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.s3-ghost-btn:hover {
+  background: rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.88);
+  border-color: rgba(255,255,255,0.22);
+  transform: translateY(-2px);
+}
+</style>
+
+
+<script>
+/* ════════════════════════════════════════════════
+   SECTION 3 — JAVASCRIPT
+════════════════════════════════════════════════ */
+(function () {
+
+  /* ─ Scroll reveal ──────────────────────────── */
+  const s3Elems = document.querySelectorAll('.s3-anim');
+  const s3Obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const delay = parseInt(entry.target.dataset.s3delay || 0);
+      setTimeout(() => entry.target.classList.add('s3-visible'), delay);
+      s3Obs.unobserve(entry.target);
+    });
+  }, { threshold: 0.10, rootMargin: '0px 0px -40px 0px' });
+  s3Elems.forEach(el => s3Obs.observe(el));
+
+  /* ─ Count-up animation ─────────────────────── */
+  function countUp(el) {
+    const target  = parseInt(el.dataset.target);
+    const suffix  = el.dataset.suffix || '';
+    const duration = 1600;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed  = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      // Ease out quint
+      const eased = 1 - Math.pow(1 - progress, 5);
+      const value = Math.round(eased * target);
+      el.textContent = value + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  const metricCards = document.querySelectorAll('.s3-metric-card');
+  const metricObs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const nums = entry.target.querySelectorAll('.s3-metric-num');
+      setTimeout(() => nums.forEach(n => countUp(n)), 300);
+      metricObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.4 });
+  metricCards.forEach(c => metricObs.observe(c));
+
+  /* ─ Before/After comparison slider ────────── */
+  const compareRange = document.getElementById('compare-range');
+  const afterPanel   = document.getElementById('after-panel');
+  const compareLine  = document.getElementById('compare-line');
+
+  if (compareRange) {
+    function updateCompare(val) {
+      const pct = 100 - val; // invert: right side clips
+      afterPanel.style.clipPath  = `inset(0 ${pct}% 0 0)`;
+      compareLine.style.left     = val + '%';
+    }
+
+    compareRange.addEventListener('input', e => updateCompare(e.target.value));
+    // Touch support
+    compareRange.addEventListener('touchmove', e => {
+      const rect  = compareRange.getBoundingClientRect();
+      const touch = e.touches[0];
+      const pct   = Math.max(0, Math.min(100,
+        ((touch.clientX - rect.left) / rect.width) * 100
+      ));
+      compareRange.value = pct;
+      updateCompare(pct);
+    }, { passive: true });
+
+    // Auto-animate on entry to show it's interactive
+    const wrapEl = document.getElementById('comparison-wrap');
+    const demoObs = new IntersectionObserver(entries => {
+      if (!entries[0].isIntersecting) return;
+      demoObs.disconnect();
+      // Demo slide: 50 → 35 → 65 → 50
+      const steps = [50, 30, 70, 50];
+      let i = 0;
+      function demo() {
+        if (i >= steps.length) return;
+        const from = i === 0 ? 50 : steps[i - 1];
+        const to   = steps[i];
+        const dur  = 800;
+        const start = performance.now();
+        function tick(now) {
+          const t = Math.min((now - start) / dur, 1);
+          const ease = t < 0.5 ? 2*t*t : -1+(4-2*t)*t;
+          const v = from + (to - from) * ease;
+          compareRange.value = v;
+          updateCompare(v);
+          if (t < 1) requestAnimationFrame(tick);
+          else { i++; setTimeout(demo, 400); }
+        }
+        requestAnimationFrame(tick);
+      }
+      setTimeout(demo, 600);
+    }, { threshold: 0.5 });
+    if (wrapEl) demoObs.observe(wrapEl);
+  }
+
+  /* ─ Testimonials carousel ──────────────────── */
+  const TESTIMONIALS = [
+    { name:'João Mendes',     loc:'Sorriso, MT',               culture:'soja',    quote:'Com os produtos Aplictec bati 68 sacas por hectare. 22% acima da minha média histórica.', stat:'+22%', role:'Produtor · 4.200 ha' },
+    { name:'Roberto Paiva',   loc:'Cascavel, PR',               culture:'soja',    quote:'A assistência técnica acompanha do plantio à colheita. Os números aparecem na balança.', stat:'68 sc/ha', role:'Produtor · 1.800 ha' },
+    { name:'Marcos Silveira', loc:'Campo Novo do Parecis, MT',  culture:'milho',   quote:'Espigas maiores já na V6 com o RadixMax. Resultado visível sem precisar esperar a colheita.', stat:'+28%', role:'Produtor · 2.600 ha' },
+    { name:'Ana Cristina',    loc:'Jataí, GO',                  culture:'milho',   quote:'Os técnicos ajustaram as doses para o cerrado. 28% acima da safra anterior.', stat:'210 sc/ha', role:'Produtora · 900 ha' },
+    { name:'Cláudio Ferreira',loc:'Primavera do Leste, MT',     culture:'algodao', quote:'Fui de 250 para 270 arrobas por hectare com o FiberMax Boro. Qualidade da pluma melhorou muito.', stat:'270 @/ha', role:'Produtor · 3.100 ha' },
+    { name:'Eduardo Chaves',  loc:'Ribeirão Preto, SP',         culture:'cana',    quote:'O MaturPro foi decisivo para acertar o ponto de corte — o ATR subiu 23 pontos na usina.', stat:'+23% ATR', role:'Usineiro · 18.000 ha' },
+  ];
+
+  const grid = document.getElementById('s3-testimonials-grid');
+  const tabs = document.querySelectorAll('.s3-tab');
+  let activeTab = 'todos';
+
+  function renderCards(filter) {
+    const list = filter === 'todos'
+      ? TESTIMONIALS
+      : TESTIMONIALS.filter(t => t.culture === filter);
+
+    grid.innerHTML = list.map((t, i) => `
+      <div class="s3-tcard s3-tcard-entry" style="animation-delay:${i * 70}ms">
+        <div class="flex items-start gap-3 mb-4">
+          <div class="w-10 h-10 rounded-full flex items-center justify-center text-white font-display text-sm font-semibold flex-shrink-0"
+               style="background:linear-gradient(135deg,#3D9B63,#1B4332);">${t.name.charAt(0) + t.name.split(' ').pop().charAt(0)}</div>
+          <div class="flex-1 min-w-0">
+            <div class="font-display text-[0.88rem] font-semibold text-white truncate">${t.name}</div>
+            <div class="font-mono text-[9px] uppercase tracking-[0.16em] mt-0.5" style="color:rgba(255,255,255,0.40);">${t.loc}</div>
+            <div class="font-mono text-[9px] mt-0.5" style="color:rgba(255,255,255,0.25);">${t.role}</div>
+          </div>
+          <span class="font-display text-[1.1rem] font-light tracking-[-0.04em] text-forest-400 flex-shrink-0">${t.stat}</span>
+        </div>
+        <p class="font-body text-[0.83rem] leading-[1.65] italic" style="color:rgba(255,255,255,0.55);">"${t.quote}"</p>
+        <div class="flex items-center gap-0.5 mt-3">
+          ${[1,2,3,4,5].map(() => `<iconify-icon icon="solar:star-bold" style="color:#F2C94C;" width="11"></iconify-icon>`).join('')}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderCards('todos');
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('s3-tab--active'));
+      tab.classList.add('s3-tab--active');
+      activeTab = tab.dataset.tab;
+      renderCards(activeTab);
+    });
+  });
+
+  /* ─ Video modal (placeholder) ─────────────── */
+  const videoThumb = document.getElementById('video-thumb-wrap');
+  const openModal  = document.getElementById('open-video-modal');
+
+  function openVideoModal() {
+    // Cria modal simples — substituir pelo link real do YouTube
+    const modal = document.createElement('div');
+    modal.style.cssText = 'position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:rgba(4,14,9,0.92);backdrop-filter:blur(12px);';
+    modal.innerHTML = `
+      <div style="width:min(90vw,860px);position:relative;">
+        <button onclick="this.closest('[style]').remove()" style="position:absolute;top:-44px;right:0;color:rgba(255,255,255,0.55);font-family:'Inter',sans-serif;font-size:13px;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:6px;">
+          <iconify-icon icon="solar:close-circle-linear" width="16"></iconify-icon> Fechar
+        </button>
+        <div style="aspect-ratio:16/9;background:#0D2619;border-radius:16px;overflow:hidden;border:1px solid rgba(61,155,99,0.20);display:flex;align-items:center;justify-content:center;">
+          <div style="text-align:center;padding:2rem;">
+            <iconify-icon icon="solar:play-circle-bold-duotone" style="color:#3D9B63;" width="64"></iconify-icon>
+            <p style="font-family:'Plus Jakarta Sans',sans-serif;color:rgba(255,255,255,0.60);margin-top:1rem;font-size:0.9rem;">
+              Substitua este bloco pelo iframe do YouTube real.<br>
+              <span style="font-size:0.78rem;color:rgba(255,255,255,0.30);">Ex: https://youtube.com/embed/SEU_VIDEO_ID</span>
+            </p>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(modal);
+    modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
+  }
+
+  if (videoThumb) videoThumb.addEventListener('click', openVideoModal);
+  if (openModal)  openModal.addEventListener('click', openVideoModal);
+
+  /* ─ WhatsApp: pré-preenchimento dinâmico ───── */
+  // Se o produtor selecionou cultura na Seção 2, personaliza a mensagem
+  const waBtn = document.getElementById('whatsapp-cta');
+  if (waBtn) {
+    const baseMsg = 'Olá! Vi os resultados no site e quero saber mais sobre os produtos para minha lavoura.';
+    // Escuta seleção da seção 2
+    document.querySelectorAll('.culture-card').forEach(c => {
+      c.addEventListener('click', () => {
+        const label = c.querySelector('.culture-name')?.textContent || '';
+        if (c.classList.contains('is-selected') || label) {
+          const msg = `Olá! Vi os resultados no site e quero saber mais sobre os produtos para ${label}.`;
+          waBtn.href = 'https://wa.me/5541999999999?text=' + encodeURIComponent(msg);
+        }
+      });
+    });
+  }
+
+})();
+</script>
+
+
+<!-- ══════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  /* ─ Elements ───────────────────────────────── */
+  const video        = document.getElementById('hero-video');
+  const heroOuter    = document.getElementById('hero-outer');
+  const heroSticky   = document.getElementById('hero-sticky');
+  const heroTitle    = document.getElementById('hero-title');
+  const progressBar  = document.getElementById('scroll-progress');
+  const cursorGlow   = document.getElementById('cursor-glow');
+  const body         = document.body;
+
+  /* ─ Cursor glow ────────────────────────────── */
+  let cursorX = -300, cursorY = -300;
+  let glowX = -300, glowY = -300;
+
+  window.addEventListener('mousemove', e => {
+    cursorX = e.clientX;
+    cursorY = e.clientY;
+  });
+
+  function animateCursor() {
+    glowX += (cursorX - glowX) * 0.08;
+    glowY += (cursorY - glowY) * 0.08;
+    cursorGlow.style.left = glowX + 'px';
+    cursorGlow.style.top  = glowY + 'px';
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  /* ─ Title: per-character blur stagger ──────── */
+  const titleText = 'Aplictec';
+  const fragment  = document.createDocumentFragment();
+
+  titleText.split('').forEach((char, i) => {
+    const span = document.createElement('span');
+    span.className = 'char-anim';
+    span.textContent = char;
+    span.style.animationDelay = (0.6 + i * 0.06) + 's';
+    fragment.appendChild(span);
+  });
+
+  heroTitle.appendChild(fragment);
+
+  /* ─ Trigger entrance animations ────────────── */
+  // Slight delay so fonts have loaded
+  setTimeout(() => body.classList.add('is-init'), 50);
+
+  /* ─ Video scroll control (Apple-style) ─────── */
+  let videoDuration  = 0;
+  let lastScrollY    = -1;
+  let rafId          = null;
+  let videoReady     = false;
+
+  // Preload video metadata
+  video.addEventListener('loadedmetadata', () => {
+    videoDuration = video.duration;
+    videoReady    = true;
+    // Set to first frame
+    video.currentTime = 0;
+  });
+
+  // Force preload
+  video.load();
+
+  /* Smooth video scrubbing with RAF */
+  let targetTime   = 0;
+  let currentTime  = 0;
+  let isAnimating  = false;
+
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  function videoLoop() {
+    if (!videoReady) { isAnimating = false; return; }
+
+    const diff = Math.abs(targetTime - currentTime);
+
+    if (diff < 0.001) {
+      currentTime  = targetTime;
+      isAnimating  = false;
+    } else {
+      // Ease factor: faster for larger jumps (feels snappier)
+      const ease = Math.min(0.18 + diff * 0.05, 0.35);
+      currentTime  = lerp(currentTime, targetTime, ease);
+      isAnimating  = true;
+    }
+
+    if (video.readyState >= 2) {
+      video.currentTime = currentTime;
+    }
+
+    // Subtle parallax scale on video: scale up slightly as progress increases
+    const p = videoDuration > 0 ? currentTime / videoDuration : 0;
+    video.style.transform = `scale(${1.06 - p * 0.04})`;
+
+    if (isAnimating) {
+      requestAnimationFrame(videoLoop);
+    }
+  }
+
+  function scheduleVideoUpdate() {
+    if (!isAnimating) {
+      isAnimating = true;
+      requestAnimationFrame(videoLoop);
+    }
+  }
+
+  /* ─ Scroll handler ─────────────────────────── */
+  function onScroll() {
+    const scrollY       = window.scrollY;
+    const outerTop      = heroOuter.offsetTop;
+    const outerHeight   = heroOuter.offsetHeight;
+    const viewH         = window.innerHeight;
+
+    // Scrollable range within the outer section
+    const scrollRange   = outerHeight - viewH;
+    const scrolled      = Math.max(0, scrollY - outerTop);
+    const progress      = Math.min(1, scrolled / scrollRange);
+
+    // Update video target time
+    if (videoReady && videoDuration > 0) {
+      targetTime = progress * videoDuration;
+      scheduleVideoUpdate();
+    }
+
+    // Update progress bar
+    progressBar.style.width = (progress * 100) + '%';
+
+    // Fade out content as user scrolls past 70%
+    const contentOpacity = progress < 0.7
+      ? 1
+      : Math.max(0, 1 - (progress - 0.7) / 0.2);
+
+    const heroContent  = document.getElementById('hero-content');
+    const heroDesc     = document.getElementById('hero-description');
+    const heroTagline  = document.getElementById('hero-tagline');
+    const scrollHint   = document.getElementById('scroll-hint');
+
+    if (heroContent)  heroContent.style.opacity  = contentOpacity;
+    if (heroDesc)     heroDesc.style.opacity      = contentOpacity;
+    if (heroTagline)  heroTagline.style.opacity   = contentOpacity;
+    if (scrollHint)   scrollHint.style.opacity    = Math.max(0, 1 - progress * 3);
+
+    lastScrollY = scrollY;
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Also handle resize
+  window.addEventListener('resize', () => {
+    onScroll();
+  });
+
+  // Initial call
+  onScroll();
+
+  /* ─ Smooth scroll: hide scroll dot when not in hero ── */
+  const scrollDot = document.getElementById('scroll-dot');
+
+  /* ─ Keyboard: arrow keys scrub video ───────── */
+  document.addEventListener('keydown', e => {
+    if (!videoReady) return;
+    const step = 1 / 20; // 5% steps
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+      targetTime = Math.min(videoDuration, targetTime + videoDuration * step);
+      scheduleVideoUpdate();
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      targetTime = Math.max(0, targetTime - videoDuration * step);
+      scheduleVideoUpdate();
+    }
+  });
+
+  /* ─ Touch: enhanced swipe on mobile ────────── */
+  let touchStartY = 0;
+
+  document.addEventListener('touchstart', e => {
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+})();
+</script>
+
+</body>
+</html>
